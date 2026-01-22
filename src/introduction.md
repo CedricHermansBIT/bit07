@@ -189,6 +189,10 @@ title: "Chapter 1: An Introduction to Machine Learning"
     </ol>
 </div>
 
-<div class="highlight">
-    <strong>Next Step:</strong> With a solid understanding of the core concepts, you are ready to dive into your first algorithm. Proceed to Chapter 2 to learn about <strong>Linear Regression</strong> and start modeling biological relationships.
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto"> With a solid understanding of the core concepts, you are ready to dive into your first algorithm. Proceed to Chapter 2 to learn about <strong>Linear Regression</strong> and start modeling biological relationships.</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/introduction/' | url }}" class="btn-primary">Next: Introduction →</a>
+    </div>
 </div>

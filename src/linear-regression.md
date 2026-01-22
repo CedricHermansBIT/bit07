@@ -225,7 +225,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
     <p class="text-gray-700">The principles of cost minimization, gradient descent, and regularization apply similarly in the multivariate case, allowing us to build robust models even with many features.</p>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary      -100 rounded-2xl p-8 text-center">
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
     <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
     <p class="text-gray-700 max-w-3xl mx-auto">You now understand how to build, optimize, and regularize a linear regression model. The next step is to adapt these ideas for classification problems.</p>
     <div class="flex flex-wrap justify-center gap-4 mt-6">
