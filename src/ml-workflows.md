@@ -121,6 +121,15 @@ title: "Chapter 10: Building Robust ML Workflows"
     </div>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">Now that we have seen the basics of Machine Learning, you can walk. Let's make a small jog into the world of Neural Networks</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/neural-networks/' | url }}" class="btn-primary">Next: Neural Networks →</a>
+        <a href="{{ '/dimensionality-reduction/' | url }}" class="btn-secondary">← Previous: Dimensionality Reduction</a>
+    </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- DATA LEAKAGE DEMO ---

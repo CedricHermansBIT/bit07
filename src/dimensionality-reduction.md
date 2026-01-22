@@ -60,6 +60,14 @@ title: "Chapter 9: Unsupervised Learning - Dimensionality Reduction"
     </div>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">Let's automate a lot of the in between steps!</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/ml-workflows/' | url }}" class="btn-primary">Next: ML Workflows →</a>
+        <a href="{{ '/clustering/' | url }}" class="btn-secondary">← Previous: Clustering</a>
+    </div>
+</div>
 
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>

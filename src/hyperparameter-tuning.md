@@ -129,6 +129,15 @@ title: "Chapter 4: Optimizing Model Performance - Hyperparameter Tuning"
     </ul>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">Now we can tune our models to perform better, but sometimes having unequal amount of samples per class can be a problem, up next: imbalanced data!</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/imbalanced-data/' | url }}" class="btn-primary">Next: Imbalanced data →</a>
+        <a href="{{ '/logistic-regression/' | url }}" class="btn-secondary">← Previous: Logistic Regression</a>
+    </div>
+</div>
+
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

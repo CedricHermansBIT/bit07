@@ -375,6 +375,14 @@ const modelFunc = tf.model({inputs, outputs});</code></pre>
     <p class="text-xs text-gray-500 dark:text-gray-400">Modern systems are often hybrids (e.g., CNN front‑ends feeding Transformers, graph‑aware attention blocks, or variational autoencoder cores in generative pipelines).</p>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">The End!</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">You did it! You have made it to the end of the Machine Learning course.</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/ml-workflows/' | url }}" class="btn-secondary">← Previous: ML Workflows</a>
+    </div>
+</div>
+
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
 <script>

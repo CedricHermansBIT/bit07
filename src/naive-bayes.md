@@ -174,6 +174,16 @@ probabilities = model.predict_proba(X_test)</code></pre>
 </div>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">Time for the most commenly used machine learning algorithm, decision trees!</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/decision-trees/' | url }}" class="btn-primary">Next: Decision Trees →</a>
+        <a href="{{ '/imbalanced-data/' | url }}" class="btn-secondary">← Previous: Imbalanced data</a>
+    </div>
+</div>
+
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- 2. BAYES THEOREM DEMO ---

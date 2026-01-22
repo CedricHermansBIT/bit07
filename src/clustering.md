@@ -83,6 +83,14 @@ title: "Chapter 9: Unsupervised Learning - Clustering"
      </div>
 </div>
 
+<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
+    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
+    <p class="text-gray-700 max-w-3xl mx-auto">Unsupervised learning is more than just clustering, we can also perform dimensionality reduction!</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="{{ '/dimensionality-reduction/' | url }}" class="btn-primary">Next: Dimensionality Reduction →</a>
+        <a href="{{ '/ensemble-learning/' | url }}" class="btn-secondary">← Previous: Ensemble Learning</a>
+    </div>
+</div>
 
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.7.0/dist/simple-statistics.min.js"></script>
