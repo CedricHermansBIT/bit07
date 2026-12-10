@@ -1,487 +1,543 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BIT07 Machine Learning Course | BIT07 Machine Learning Course</title>
+    <title>BIT07 Machine Learning</title>
+    <meta name="description" content="Machine Learning for Bioinformatics">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230284c7'/><text x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'>07</text></svg>">
+    <script>
+        // Embed mode: hide site chrome when shown inside an iframe (e.g. a Canvas page).
+        // Force with ?embed=1 (or the legacy ?lp=1), disable with ?embed=0. ?nav=0 also hides previous/next.
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var forced = q.get('embed') || (q.get('lp') === '1' ? '1' : null);
+            var framed;
+            try { framed = window.self !== window.top; } catch (e) { framed = true; }
+            if (forced === '1' || (forced !== '0' && framed)) {
+                document.documentElement.classList.add('embed');
+                if (q.get('nav') === '0') document.documentElement.classList.add('embed-nonav');
+            }
+        })();
+        window.__PATH_PREFIX__ = "/bit07/";
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="/bit07/assets/css/bundle.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-    <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
 </head>
-<body class="min-h-screen">
-    <header class="bg-gradient-to-r from-primary-600 via-primary-700 to-secondary-600 text-white shadow-xl sticky top-0 z-50">
-        <nav id="navbar" class="container mx-auto px-4 py-4">
-            <div class="flex flex-wrap items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h1><a href="/bit07/" class="text-2xl font-bold hover:text-blue-100 transition-colors">BIT07 Machine Learning</a></h1>
-                </div>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased embed:min-h-0 embed:bg-white">
+    <div id="reading-progress" class="fixed left-0 top-0 z-[70] h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500" style="width:0" aria-hidden="true"></div>
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
 
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-
-                <!-- Navigation menu -->
-                <div id="nav-menu" class="hidden md:flex flex-wrap items-center space-x-1">
-                    <a href="/bit07/" class="nav-link">Home</a>
-
-                    <!-- Dropdown for Foundations -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Foundations
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="/bit07/introduction/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Introduction</a>
-                                <a href="/bit07/linear-regression/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Linear Regression</a>
-                                <a href="/bit07/logistic-regression/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Logistic Regression</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dropdown for Core Methods -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Core Methods
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="/bit07/hyperparameter-tuning/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Hyperparameter Tuning</a>
-                                <a href="/bit07/imbalanced-data/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Imbalanced Data</a>
-                                <a href="/bit07/naive-bayes/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Naïve Bayes</a>
-                                <a href="/bit07/decision-trees/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Decision Trees</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dropdown for Advanced Topics -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Advanced
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="/bit07/ensemble-learning/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Ensemble Learning</a>
-                                <a href="/bit07/clustering/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Clustering</a>
-                                <a href="/bit07/dimensionality-reduction/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Dimensionality Reduction</a>
-                                <a href="/bit07/ml-workflows/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">ML Workflows</a>
-                                <a href="/bit07/neural-networks/" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Neural Networks</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile menu (hidden by default) -->
-            <div id="mobile-nav" class="md:hidden mt-4 hidden">
-                <div class="flex flex-col space-y-2">
-                    <a href="/bit07/" class="nav-link-mobile">Home</a>
-                    <a href="/bit07/introduction/" class="nav-link-mobile">Introduction</a>
-                    <a href="/bit07/linear-regression/" class="nav-link-mobile">Linear Regression</a>
-                    <a href="/bit07/logistic-regression/" class="nav-link-mobile">Logistic Regression</a>
-                    <a href="/bit07/hyperparameter-tuning/" class="nav-link-mobile">Hyperparameters</a>
-                    <a href="/bit07/imbalanced-data/" class="nav-link-mobile">Imbalanced Data</a>
-                    <a href="/bit07/naive-bayes/" class="nav-link-mobile">Naïve Bayes</a>
-                    <a href="/bit07/decision-trees/" class="nav-link-mobile">Decision Trees</a>
-                    <a href="/bit07/ensemble-learning/" class="nav-link-mobile">Ensemble Learning</a>
-                    <a href="/bit07/unsupervised-learning/" class="nav-link-mobile">Unsupervised Learning</a>
-                    <a href="/bit07/ml-workflows/" class="nav-link-mobile">ML Workflows</a>
-                    <a href="/bit07/neural-networks/" class="nav-link-mobile">Neural Networks</a>
-                </div>
-            </div>
-        </nav>
+    <!-- Top bar (hidden in embed mode) -->
+    <header id="navbar" class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur embed:hidden">
+        <div class="flex h-14 items-center gap-3 px-4 lg:px-6">
+            <button id="nav-open" type="button" class="icon-btn lg:hidden" aria-label="Open chapter menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <a href="/bit07/" class="flex items-center gap-2.5 font-semibold text-slate-900">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary-600 to-secondary-600 text-xs font-bold text-white">07</span>
+                <span>BIT07 Machine Learning</span>
+            </a>
+            
+        </div>
     </header>
 
-    <main class="flex-1">
-        <div class="container mx-auto px-4 py-8 max-w-6xl">
+    <div class="lg:flex">
+        <!-- Sidebar: chapter list + on-this-page (drawer on small screens, hidden in embed mode) -->
+        <div id="nav-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/40 lg:hidden"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-14 lg:z-0 lg:h-[calc(100vh-3.5rem)] lg:w-72 lg:shrink-0 lg:translate-x-0 embed:hidden" aria-label="Chapters">
+            <div class="flex h-14 items-center justify-between border-b border-slate-200 px-4 lg:hidden">
+                <span class="font-semibold">Chapters</span>
+                <button id="nav-close" type="button" class="icon-btn" aria-label="Close chapter menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="px-3 py-5 text-sm">
+                <a href="/bit07/" class="side-link is-active">
+                    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                    <span>Course overview</span>
+                </a>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>Foundations
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/introduction/" class="side-link " data-chapter="introduction" >
+                            <span class="side-num">1</span>
+                            <span class="flex-1">Introduction</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/linear-regression/" class="side-link " data-chapter="linear-regression" >
+                            <span class="side-num">2</span>
+                            <span class="flex-1">Linear Regression</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/logistic-regression/" class="side-link " data-chapter="logistic-regression" >
+                            <span class="side-num">3</span>
+                            <span class="flex-1">Logistic Regression</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>Optimisation
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/hyperparameter-tuning/" class="side-link " data-chapter="hyperparameter-tuning" >
+                            <span class="side-num">4</span>
+                            <span class="flex-1">Hyperparameter Tuning</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/imbalanced-data/" class="side-link " data-chapter="imbalanced-data" >
+                            <span class="side-num">5</span>
+                            <span class="flex-1">Imbalanced Data</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>More Models
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/naive-bayes/" class="side-link " data-chapter="naive-bayes" >
+                            <span class="side-num">6</span>
+                            <span class="flex-1">Naïve Bayes</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/decision-trees/" class="side-link " data-chapter="decision-trees" >
+                            <span class="side-num">7</span>
+                            <span class="flex-1">Decision Trees</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/ensemble-learning/" class="side-link " data-chapter="ensemble-learning" >
+                            <span class="side-num">8</span>
+                            <span class="flex-1">Ensemble Learning</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Specialised Topics
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/clustering/" class="side-link " data-chapter="clustering" >
+                            <span class="side-num">9a</span>
+                            <span class="flex-1">Clustering</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/dimensionality-reduction/" class="side-link " data-chapter="dimensionality-reduction" >
+                            <span class="side-num">9b</span>
+                            <span class="flex-1">Dimensionality Reduction</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/ml-workflows/" class="side-link " data-chapter="ml-workflows" >
+                            <span class="side-num">10</span>
+                            <span class="flex-1">ML Workflows</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/neural-networks/" class="side-link " data-chapter="neural-networks" >
+                            <span class="side-num">11</span>
+                            <span class="flex-1">Neural Networks</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+            </nav>
+        </aside>
+
+        <main id="content" class="min-w-0 flex-1">
             
 
-            <div class="prose prose-lg max-w-none animate-slide-up">
-                <!-- Hero Section -->
-<div class="relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-secondary-50 rounded-3xl mb-12 p-8 md:p-12">
-    <div class="relative z-10">
-        <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold gradient-text mb-6">Machine Learning for Bioinformatics</h1>
-            <p class="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">Master machine learning fundamentals with hands-on bioinformatics applications. From linear models to neural networks, learn to build models that extract insights from biological data.</p>
+            <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10 embed:px-4 embed:py-5 embed:sm:px-6">
+                
+
+                <div class="prose prose-slate max-w-none" id="article-body">
+                    
+<div class="not-prose">
+
+<!-- Hero -->
+<section class="relative mb-14 overflow-hidden rounded-3xl bg-slate-900 px-6 py-10 text-white sm:px-10 sm:py-14 embed:mb-10 embed:py-8">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary-500/30 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-secondary-500/25 blur-3xl"></div>
+    <div class="relative max-w-2xl">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-200 ring-1 ring-white/15">BIT07 · Course notes</p>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Machine Learning for Bioinformatics</h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">From linear models to neural networks: build models that turn biological data into insight. Every chapter mixes short explanations, interactive demos and ready-to-run Python examples.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a id="start-btn" href="/bit07/introduction/" class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-slate-900 shadow transition hover:bg-primary-50">
+                <span id="start-label">Start with chapter 1</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+            <a href="#chapters" class="inline-flex items-center gap-2 rounded-lg px-4 py-3 font-semibold text-slate-200 ring-1 ring-white/20 transition hover:bg-white/10">Browse chapters</a>
         </div>
-<p><div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-<a href="/bit07/introduction/" class="btn-primary text-lg px-8 py-4 inline-flex items-center animate-bounce-subtle">
-🚀 Start Learning
-<svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-</svg>
-</a>
-<a href="#course-overview" class="btn-secondary text-lg px-8 py-4">
-📚 Course Overview
-</a>
-</div>
-</div></p>
-<p><!-- Decorative elements -->
-<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary-200 to-transparent rounded-full opacity-20 -translate-y-32 translate-x-32"></div>
-<div class="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-secondary-200 to-transparent rounded-full opacity-20 translate-y-24 -translate-x-24"></div></p>
-</div>
-<!-- Course Chapters -->
-<div id="course-structure" class="mb-16">
-    <h2 class="text-3xl font-bold text-center gradient-text mb-12">Course Chapters</h2>
-<p><!-- Learning Path Visualization -->
-<div class="relative mb-12">
-<div class="learning-path"></div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-<!-- Foundations -->
-<div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">1</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/introduction/" class="block">Introduction to Machine Learning</a>
-</h3>
-<p class="text-gray-600 mb-3">Learn the fundamentals of machine learning paradigms and understand how ML differs from traditional programming.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full">Learning Paradigms</span>
-<span class="inline-block bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full">Project Lifecycle</span>
-<span class="inline-block bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full">Bioinformatics Applications</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">2</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/linear-regression/" class="block">Linear Regression</a>
-</h3>
-<p class="text-gray-600 mb-3">Model biological relationships using linear regression. Master gradient descent, preprocessing, and regularization.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Gradient Descent</span>
-<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Regularization</span>
-<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Bias-Variance</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">3</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/logistic-regression/" class="block">Logistic Regression</a>
-</h3>
-<p class="text-gray-600 mb-3">Move from prediction to classification. Understand the sigmoid function and evaluation metrics.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Sigmoid Function</span>
-<span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Odds Ratios</span>
-<span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Multi-class</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">4</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/hyperparameter-tuning/" class="block">Hyperparameter Tuning</a>
-</h3>
-<p class="text-gray-600 mb-3">Optimize model performance through systematic hyperparameter tuning and cross-validation.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Grid Search</span>
-<span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Cross-Validation</span>
-<span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Model Selection</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">5</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/imbalanced-data/" class="block">Imbalanced Data</a>
-</h3>
-<p class="text-gray-600 mb-3">Handle datasets with unequal class representation using sampling techniques and appropriate metrics.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">SMOTE</span>
-<span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Resampling</span>
-<span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Evaluation</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">6</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/naive-bayes/" class="block">Naïve Bayes Classifiers</a>
-</h3>
-<p class="text-gray-600 mb-3">Master probabilistic classifiers based on Bayes' theorem with practical applications.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Bayes' Theorem</span>
-<span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Text Classification</span>
-<span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Probabilistic</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">7</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/decision-trees/" class="block">Decision Trees</a>
-</h3>
-<p class="text-gray-600 mb-3">Build interpretable tree-based models with understanding of splitting criteria and pruning.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full">Information Gain</span>
-<span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full">Pruning</span>
-<span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full">Interpretability</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">8</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/ensemble-learning/" class="block">Ensemble Learning</a>
-</h3>
-<p class="text-gray-600 mb-3">Harness the power of combining multiple models through bagging, boosting, and stacking.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full">Random Forest</span>
-<span class="inline-block bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full">Boosting</span>
-<span class="inline-block bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full">Stacking</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">9</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/unsupervised-learning/" class="block">Unsupervised Learning</a>
-</h3>
-<p class="text-gray-600 mb-3">Discover hidden patterns through clustering and dimensionality reduction techniques.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">K-means</span>
-<span class="inline-block bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">PCA</span>
-<span class="inline-block bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">t-SNE</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">10</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/ml-workflows/" class="block">ML Workflows</a>
-</h3>
-<p class="text-gray-600 mb-3">Build robust machine learning pipelines handling missing data and mixed data types.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Pipelines</span>
-<span class="inline-block bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Missing Data</span>
-<span class="inline-block bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Deployment</span>
-</div>
-</div>
-</div>
-</div></p>
-<p><div class="chapter-card group">
-<div class="flex items-start space-x-4">
-<div class="chapter-indicator">11</div>
-<div class="flex-1">
-<h3 class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors mb-2">
-<a href="/bit07/neural-networks/" class="block">Neural Networks &amp; Deep Learning</a>
-</h3>
-<p class="text-gray-600 mb-3">Introduction to deep learning with feedforward networks, backpropagation, and modern architectures.</p>
-<div class="flex flex-wrap gap-2">
-<span class="inline-block bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">TensorFlow</span>
-<span class="inline-block bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">Backpropagation</span>
-<span class="inline-block bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">CNNs &amp; RNNs</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></p>
-</div>
-<!-- Learning Path Guide -->
-<div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8 mb-16">
-    <h2 class="text-2xl font-bold text-center mb-8 gradient-text">🎯 Your Learning Journey</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="text-center">
-            <div class="w-16 h-16 bg-primary-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
-            <h3 class="font-semibold text-gray-800 mb-2">Foundations</h3>
-            <p class="text-sm text-gray-600">Chapters 1-3: Core concepts, linear models, and classification basics</p>
-        </div>
-        <div class="text-center">
-            <div class="w-16 h-16 bg-secondary-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
-            <h3 class="font-semibold text-gray-800 mb-2">Optimization</h3>
-            <p class="text-sm text-gray-600">Chapters 4-5: Model tuning and handling real-world data challenges</p>
-        </div>
-        <div class="text-center">
-            <div class="w-16 h-16 bg-accent-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
-            <h3 class="font-semibold text-gray-800 mb-2">Advanced Models</h3>
-            <p class="text-sm text-gray-600">Chapters 6-8: Probabilistic models, trees, and ensemble methods</p>
-        </div>
-        <div class="text-center">
-            <div class="w-16 h-16 bg-primary-700 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">4</div>
-            <h3 class="font-semibold text-gray-800 mb-2">Specialized Topics</h3>
-            <p class="text-sm text-gray-600">Chapters 9-11: Unsupervised learning, workflows, and neural networks</p>
-        </div>
+        <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 text-sm">
+            <div><dt class="text-slate-400">Lessons</dt><dd class="text-2xl font-bold">12</dd></div>
+            <div><dt class="text-slate-400">Parts</dt><dd class="text-2xl font-bold">4</dd></div>
+            <div><dt class="text-slate-400">Completed</dt><dd class="text-2xl font-bold"><span id="done-count">0</span>/12</dd></div>
+        </dl>
     </div>
-<p><div class="mt-8 text-center">
-<div class="inline-flex items-center space-x-2 bg-white bg-opacity-50 rounded-full px-6 py-3">
-<svg class="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-</svg>
-<span class="text-sm font-medium text-gray-700">💡 <strong>Pro Tip:</strong> Start with Chapter 1 and progress sequentially. Each chapter builds upon previous concepts with practical Python implementations.</span>
-</div>
-</div></p>
+</section>
+
+<!-- Chapters grouped by part -->
+<div id="chapters" class="space-y-12">
+
+    <section aria-labelledby="part-foundations">
+        <div class="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 id="part-foundations" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg text-sm bg-sky-100 text-sky-800">1</span>
+                Foundations
+            </h2>
+            <p class="text-sm text-slate-500">Core concepts, linear models and classification basics.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            
+            <a href="/bit07/introduction/" class="chapter-card group" data-chapter="introduction">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 1</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Introduction to Machine Learning</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Learn the fundamentals of machine learning paradigms and how ML differs from traditional programming.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Learning paradigms</span><span class="tag">Project lifecycle</span><span class="tag">Bioinformatics applications</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/linear-regression/" class="chapter-card group" data-chapter="linear-regression">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 2</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Linear Regression</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Model biological relationships with linear regression. Master gradient descent, preprocessing and regularization.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Gradient descent</span><span class="tag">Regularization</span><span class="tag">Bias-variance</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/logistic-regression/" class="chapter-card group" data-chapter="logistic-regression">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 3</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Logistic Regression</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Move from prediction to classification. Understand the sigmoid function and evaluation metrics.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Sigmoid function</span><span class="tag">Odds ratios</span><span class="tag">Multi-class</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <section aria-labelledby="part-optimisation">
+        <div class="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 id="part-optimisation" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg text-sm bg-violet-100 text-violet-800">2</span>
+                Optimisation
+            </h2>
+            <p class="text-sm text-slate-500">Tuning models and handling real-world data challenges.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            
+            <a href="/bit07/hyperparameter-tuning/" class="chapter-card group" data-chapter="hyperparameter-tuning">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 4</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Hyperparameter Tuning</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Optimize model performance through systematic hyperparameter tuning and cross-validation.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Grid search</span><span class="tag">Cross-validation</span><span class="tag">Model selection</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/imbalanced-data/" class="chapter-card group" data-chapter="imbalanced-data">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 5</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Working with Imbalanced Data</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Handle datasets with unequal class representation using sampling techniques and appropriate metrics.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">SMOTE</span><span class="tag">Resampling</span><span class="tag">Evaluation</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <section aria-labelledby="part-models">
+        <div class="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 id="part-models" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg text-sm bg-emerald-100 text-emerald-800">3</span>
+                More Models
+            </h2>
+            <p class="text-sm text-slate-500">Probabilistic models, decision trees and ensemble methods.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            
+            <a href="/bit07/naive-bayes/" class="chapter-card group" data-chapter="naive-bayes">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 6</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Naïve Bayes Classifiers</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Probabilistic classifiers based on Bayes&#39; theorem, with practical applications.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Bayes&#39; theorem</span><span class="tag">Generative models</span><span class="tag">Log probabilities</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/decision-trees/" class="chapter-card group" data-chapter="decision-trees">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 7</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Decision Trees</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Build interpretable tree-based models and understand splitting criteria and pruning.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Information gain</span><span class="tag">Pruning</span><span class="tag">Interpretability</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/ensemble-learning/" class="chapter-card group" data-chapter="ensemble-learning">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 8</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Ensemble Learning</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Combine multiple models through bagging, boosting and stacking.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Random forest</span><span class="tag">Boosting</span><span class="tag">Stacking</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <section aria-labelledby="part-specialised">
+        <div class="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 id="part-specialised" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg text-sm bg-amber-100 text-amber-800">4</span>
+                Specialised Topics
+            </h2>
+            <p class="text-sm text-slate-500">Unsupervised learning, robust workflows and neural networks.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            
+            <a href="/bit07/clustering/" class="chapter-card group" data-chapter="clustering">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 9a</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Clustering</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Find natural groups in unlabeled data with k-means and hierarchical clustering.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">K-means</span><span class="tag">Hierarchical</span><span class="tag">Silhouette score</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/dimensionality-reduction/" class="chapter-card group" data-chapter="dimensionality-reduction">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 9b</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Dimensionality Reduction</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Tame high-dimensional data with PCA and related techniques for visualization and modeling.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">PCA</span><span class="tag">Curse of dimensionality</span><span class="tag">t-SNE</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/ml-workflows/" class="chapter-card group" data-chapter="ml-workflows">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 10</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Building Robust ML Workflows</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Build robust pipelines that avoid data leakage and handle missing data and mixed data types.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Pipelines</span><span class="tag">Data leakage</span><span class="tag">Missing data</span>
+                </div>
+            </a>
+            
+            <a href="/bit07/neural-networks/" class="chapter-card group" data-chapter="neural-networks">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 11</span>
+                    <span class="done-badge items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 group-hover:text-primary-700">Neural Networks &amp; Deep Learning</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">Feedforward networks, backpropagation and an introduction to modern architectures.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="tag">Perceptron</span><span class="tag">Backpropagation</span><span class="tag">CNNs &amp; RNNs</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
 </div>
 
-            </div>
-        </div>
-    </main>
+<p class="mt-14 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+    💡 <strong class="text-slate-800">Tip:</strong> the chapters build on each other, so work through them in order. Look for the <strong class="text-slate-800">Python examples</strong> button in the bottom-right corner of each chapter for code you can run yourself.
+</p>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var p = window.bit07Progress || { done: [], last: null };
+        var chapters = [{"slug":"introduction","num":"1","part":"foundations","title":"Introduction to Machine Learning","short":"Introduction","description":"Learn the fundamentals of machine learning paradigms and how ML differs from traditional programming.","tags":["Learning paradigms","Project lifecycle","Bioinformatics applications"]},{"slug":"linear-regression","num":"2","part":"foundations","title":"Linear Regression","short":"Linear Regression","subtitle":"Modeling biological relationships","description":"Model biological relationships with linear regression. Master gradient descent, preprocessing and regularization.","tags":["Gradient descent","Regularization","Bias-variance"]},{"slug":"logistic-regression","num":"3","part":"foundations","title":"Logistic Regression","short":"Logistic Regression","subtitle":"From prediction to classification","description":"Move from prediction to classification. Understand the sigmoid function and evaluation metrics.","tags":["Sigmoid function","Odds ratios","Multi-class"]},{"slug":"hyperparameter-tuning","num":"4","part":"optimisation","title":"Hyperparameter Tuning","short":"Hyperparameter Tuning","subtitle":"Optimizing model performance","description":"Optimize model performance through systematic hyperparameter tuning and cross-validation.","tags":["Grid search","Cross-validation","Model selection"]},{"slug":"imbalanced-data","num":"5","part":"optimisation","title":"Working with Imbalanced Data","short":"Imbalanced Data","description":"Handle datasets with unequal class representation using sampling techniques and appropriate metrics.","tags":["SMOTE","Resampling","Evaluation"]},{"slug":"naive-bayes","num":"6","part":"models","title":"Naïve Bayes Classifiers","short":"Naïve Bayes","description":"Probabilistic classifiers based on Bayes' theorem, with practical applications.","tags":["Bayes' theorem","Generative models","Log probabilities"]},{"slug":"decision-trees","num":"7","part":"models","title":"Decision Trees","short":"Decision Trees","description":"Build interpretable tree-based models and understand splitting criteria and pruning.","tags":["Information gain","Pruning","Interpretability"]},{"slug":"ensemble-learning","num":"8","part":"models","title":"Ensemble Learning","short":"Ensemble Learning","subtitle":"The power of many","description":"Combine multiple models through bagging, boosting and stacking.","tags":["Random forest","Boosting","Stacking"]},{"slug":"clustering","num":"9a","part":"specialised","title":"Clustering","short":"Clustering","subtitle":"Unsupervised learning, part 1","description":"Find natural groups in unlabeled data with k-means and hierarchical clustering.","tags":["K-means","Hierarchical","Silhouette score"]},{"slug":"dimensionality-reduction","num":"9b","part":"specialised","title":"Dimensionality Reduction","short":"Dimensionality Reduction","subtitle":"Unsupervised learning, part 2","description":"Tame high-dimensional data with PCA and related techniques for visualization and modeling.","tags":["PCA","Curse of dimensionality","t-SNE"]},{"slug":"ml-workflows","num":"10","part":"specialised","title":"Building Robust ML Workflows","short":"ML Workflows","description":"Build robust pipelines that avoid data leakage and handle missing data and mixed data types.","tags":["Pipelines","Data leakage","Missing data"]},{"slug":"neural-networks","num":"11","part":"specialised","title":"Neural Networks & Deep Learning","short":"Neural Networks","description":"Feedforward networks, backpropagation and an introduction to modern architectures.","tags":["Perceptron","Backpropagation","CNNs & RNNs"]}];
+        var count = document.getElementById('done-count');
+        if (count) count.textContent = p.done.length;
+        // Offer to continue with the first chapter that is not completed yet.
+        if (p.last || p.done.length) {
+            var next = chapters.find(function (c) { return p.done.indexOf(c.slug) === -1; });
+            if (next) {
+                document.getElementById('start-btn').href = "/bit07/" + next.slug + '/' + location.search;
+                document.getElementById('start-label').textContent = 'Continue: ' + next.short;
+            } else {
+                document.getElementById('start-label').textContent = 'Review the course';
+            }
+        }
+    });
+</script>
+
+                </div>
+
+                
+            </article>
+
+            <footer id="footer" class="border-t border-slate-200 embed:hidden">
+                <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+                    <p>&copy; 2025 BIT07 Machine Learning · Cedric Hermans</p>
+                    <p class="flex gap-4">
+                        <a href="/bit07/embed/" class="hover:text-primary-600">Embed in Canvas</a>
+                        <a href="https://github.com/CedricHermansBIT/bit07" class="hover:text-primary-600" target="_blank" rel="noopener">GitHub</a>
+                    </p>
+                </div>
+            </footer>
+        </main>
+    </div>
 
     <!-- Floating Code Examples Toggle Button -->
-    <button id="code-examples-toggle" aria-label="Open code examples"
-            class="fixed bottom-6 right-6 z-50 rounded-full shadow-lg bg-primary-600 hover:bg-primary-700 text-white px-4 py-3 flex items-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
-        </svg>
-        <span class="hidden md:inline">Code Examples</span>
+    <button id="code-examples-toggle" type="button" aria-label="Open code examples" aria-controls="code-examples-panel"
+            class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-primary-700">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        <span class="hidden md:inline">Python examples</span>
     </button>
 
     <!-- Off-canvas Code Examples Panel -->
-    <div id="code-examples-panel" class="fixed inset-0 z-50 hidden">
-        <!-- Backdrop -->
-        <div id="code-examples-backdrop" class="absolute inset-0 bg-black/40"></div>
-        <!-- Panel -->
-        <aside class="absolute right-0 top-0 h-full w-full md:w-[36rem] bg-white shadow-2xl border-l border-gray-200 flex flex-col">
-            <div class="p-4 border-b flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gray-800">Chapter Code Examples</h2>
-                <button id="code-examples-close" class="p-2 rounded hover:bg-gray-100" aria-label="Close">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+    <div id="code-examples-panel" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-labelledby="code-examples-title">
+        <div id="code-examples-backdrop" class="absolute inset-0 bg-slate-900/40"></div>
+        <aside class="absolute right-0 top-0 flex h-full w-full flex-col border-l border-slate-200 bg-white shadow-2xl md:w-[38rem]">
+            <div class="flex items-center justify-between border-b border-slate-200 p-4">
+                <h2 id="code-examples-title" class="text-lg font-semibold text-slate-800">Python examples</h2>
+                <button id="code-examples-close" type="button" class="icon-btn" aria-label="Close">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div id="code-examples-content" class="flex-1 overflow-y-auto p-4 space-y-6">
+            <div id="code-examples-content" class="flex-1 space-y-6 overflow-y-auto p-4">
                 <!-- Injected dynamically by interactive.js -->
             </div>
         </aside>
     </div>
 
-    <footer id="footer" class="bg-gray-900 text-gray-300">
-        <div class="container mx-auto px-4 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-xl font-bold text-white mb-4">BIT07 Machine Learning</h3>
-                    <p class="text-gray-400">Comprehensive machine learning course for bioinformatics applications by Cedric Hermans.</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
-                    <ul class="space-y-2">
-                        <li><a href="/bit07/introduction/" class="text-gray-400 hover:text-primary-400 transition-colors">Getting Started</a></li>
-                        <li><a href="/bit07/linear-regression/" class="text-gray-400 hover:text-primary-400 transition-colors">Linear Models</a></li>
-                        <li><a href="/bit07/neural-networks/" class="text-gray-400 hover:text-primary-400 transition-colors">Deep Learning</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-white mb-4">Resources</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Course Materials</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Interactive Examples</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">GitHub Repository</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
-                <p>&copy; 2025 BIT07 Machine Learning Course by Cedric Hermans. Educational content for machine learning in bioinformatics.</p>
-            </div>
-        </div>
-    </footer>
-
-    <style>
-        .nav-link {
-            @apply px-3 py-2 rounded-lg text-sm font-medium hover:bg-white hover:bg-opacity-10 transition-colors whitespace-nowrap;
-        }
-
-        .nav-link-mobile {
-            @apply block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white hover:bg-opacity-10 transition-colors;
-        }
-    </style>
-
-    <script>
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const mobileNav = document.getElementById('mobile-nav');
-            mobileNav.classList.toggle('hidden');
-        });
-
-        // Toggle code examples panel
-        document.getElementById('code-examples-toggle').addEventListener('click', function() {
-            const panel = document.getElementById('code-examples-panel');
-            panel.classList.toggle('hidden');
-        });
-
-        // Close code examples panel
-        document.getElementById('code-examples-close').addEventListener('click', function() {
-            const panel = document.getElementById('code-examples-panel');
-            panel.classList.add('hidden');
-        });
-
-        // Initialize syntax highlighting
-        hljs.highlightAll();
-
-        // Add copy button to code blocks (static content)
-        document.querySelectorAll('pre code').forEach((codeBlock) => {
-            const button = document.createElement('button');
-            button.className = 'absolute top-2 right-2 px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs rounded transition-colors';
-            button.textContent = 'Copy';
-
-            button.addEventListener('click', () => {
-                navigator.clipboard.writeText(codeBlock.textContent);
-                button.textContent = 'Copied!';
-                setTimeout(() => button.textContent = 'Copy', 2000);
-            });
-
-            codeBlock.parentNode.style.position = 'relative';
-            codeBlock.parentNode.appendChild(button);
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-    <!-- Shared interactive demos bundle -->
+    <script src="/bit07/assets/js/site.js"></script>
     <script src="/bit07/assets/js/interactive.js"></script>
 </body>
 </html>

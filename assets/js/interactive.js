@@ -8,15 +8,15 @@
     const langClass = sec.language ? `language-${sec.language}` : '';
     const descHtml = sec.description ? `<p class="text-sm text-gray-600 mb-2">${sec.description}</p>` : '';
     return `
-      <section class="card">
+      <section class="rounded-xl border border-slate-200 bg-white p-4">
         <div class="flex items-start justify-between gap-4 mb-3">
           <h3 class="text-base md:text-lg font-semibold text-gray-800">${sec.title || 'Example ' + (idx+1)}</h3>
           ${sec.badge ? `<span class="text-xs px-2 py-1 rounded bg-primary-50 text-primary-700 border border-primary-200">${sec.badge}</span>` : ''}
         </div>
         ${descHtml}
         <div class="relative">
-          <button class="copy-btn absolute top-2 right-2 px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-100 text-xs rounded transition-colors">Copy</button>
-          <pre class="rounded-lg overflow-x-auto"><code class="${langClass}">${escapeHtml(sec.code)}</code></pre>
+          <button type="button" class="copy-btn copy-code-btn">Copy</button>
+          <pre class="overflow-x-auto"><code class="${langClass}">${escapeHtml(sec.code)}</code></pre>
         </div>
       </section>`;
   }
@@ -39,10 +39,9 @@
     container.querySelectorAll('button.copy-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const code = btn.parentElement.querySelector('code').innerText;
-        navigator.clipboard.writeText(code);
-        const prev = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = prev, 1500);
+        const copy = window.copyText || ((t) => navigator.clipboard.writeText(t));
+        const flash = window.flashButton || ((b, l) => { b.textContent = l; });
+        copy(code).then(() => flash(btn, 'Copied!'), () => flash(btn, 'Press Ctrl+C'));
       });
     });
   }
@@ -595,7 +594,11 @@ print(f"Testing data shape: {X_test.shape}")`
     highlightNewCode(container);
     attachCopyHandlers(container);
 
-    // Backdrop and close events
+    // Open / close
+    btnToggle.addEventListener('click', () => {
+      panel.classList.remove('hidden');
+      document.getElementById('code-examples-close')?.focus();
+    });
     const backdrop = document.getElementById('code-examples-backdrop');
     const closeBtn = document.getElementById('code-examples-close');
     if (backdrop) backdrop.addEventListener('click', () => panel.classList.add('hidden'));
@@ -621,19 +624,4 @@ print(f"Testing data shape: {X_test.shape}")`
     const key = chapterKeyFromPath(window.location.pathname);
     renderExamplesForChapter(key);
   });
-})();
-
-(function() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('lp') === '1') {
-    const navbar = document.getElementById('navbar');
-    const footer = document.getElementById('footer');
-    const next_steps = document.getElementById('next-steps');
-    if (navbar) navbar.style.display = 'none';
-    if (footer) footer.style.display = 'none';
-    if (next_steps) next_steps.style.display = 'none';
-    // set bg-color to white
-    const body = document.body;
-    body.style.backgroundColor = '#fff';
-  }
 })();

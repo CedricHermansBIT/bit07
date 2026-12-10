@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embed in Canvas | BIT07 Machine Learning</title>
+    <meta name="description" content="Machine Learning for Bioinformatics">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230284c7'/><text x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'>07</text></svg>">
+    <script>
+        // Embed mode: hide site chrome when shown inside an iframe (e.g. a Canvas page).
+        // Force with ?embed=1 (or the legacy ?lp=1), disable with ?embed=0. ?nav=0 also hides previous/next.
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var forced = q.get('embed') || (q.get('lp') === '1' ? '1' : null);
+            var framed;
+            try { framed = window.self !== window.top; } catch (e) { framed = true; }
+            if (forced === '1' || (forced !== '0' && framed)) {
+                document.documentElement.classList.add('embed');
+                if (q.get('nav') === '0') document.documentElement.classList.add('embed-nonav');
+            }
+        })();
+        window.__PATH_PREFIX__ = "/bit07/";
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/bit07/assets/css/bundle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased embed:min-h-0 embed:bg-white">
+    <div id="reading-progress" class="fixed left-0 top-0 z-[70] h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500" style="width:0" aria-hidden="true"></div>
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- Top bar (hidden in embed mode) -->
+    <header id="navbar" class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur embed:hidden">
+        <div class="flex h-14 items-center gap-3 px-4 lg:px-6">
+            <button id="nav-open" type="button" class="icon-btn lg:hidden" aria-label="Open chapter menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <a href="/bit07/" class="flex items-center gap-2.5 font-semibold text-slate-900">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary-600 to-secondary-600 text-xs font-bold text-white">07</span>
+                <span>BIT07 Machine Learning</span>
+            </a>
+            
+        </div>
+    </header>
+
+    <div class="lg:flex">
+        <!-- Sidebar: chapter list + on-this-page (drawer on small screens, hidden in embed mode) -->
+        <div id="nav-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/40 lg:hidden"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-14 lg:z-0 lg:h-[calc(100vh-3.5rem)] lg:w-72 lg:shrink-0 lg:translate-x-0 embed:hidden" aria-label="Chapters">
+            <div class="flex h-14 items-center justify-between border-b border-slate-200 px-4 lg:hidden">
+                <span class="font-semibold">Chapters</span>
+                <button id="nav-close" type="button" class="icon-btn" aria-label="Close chapter menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="px-3 py-5 text-sm">
+                <a href="/bit07/" class="side-link ">
+                    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                    <span>Course overview</span>
+                </a>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>Foundations
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/introduction/" class="side-link " data-chapter="introduction" >
+                            <span class="side-num">1</span>
+                            <span class="flex-1">Introduction</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/linear-regression/" class="side-link " data-chapter="linear-regression" >
+                            <span class="side-num">2</span>
+                            <span class="flex-1">Linear Regression</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/logistic-regression/" class="side-link " data-chapter="logistic-regression" >
+                            <span class="side-num">3</span>
+                            <span class="flex-1">Logistic Regression</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>Optimisation
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/hyperparameter-tuning/" class="side-link " data-chapter="hyperparameter-tuning" >
+                            <span class="side-num">4</span>
+                            <span class="flex-1">Hyperparameter Tuning</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/imbalanced-data/" class="side-link " data-chapter="imbalanced-data" >
+                            <span class="side-num">5</span>
+                            <span class="flex-1">Imbalanced Data</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>More Models
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/naive-bayes/" class="side-link " data-chapter="naive-bayes" >
+                            <span class="side-num">6</span>
+                            <span class="flex-1">Naïve Bayes</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/decision-trees/" class="side-link " data-chapter="decision-trees" >
+                            <span class="side-num">7</span>
+                            <span class="flex-1">Decision Trees</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/ensemble-learning/" class="side-link " data-chapter="ensemble-learning" >
+                            <span class="side-num">8</span>
+                            <span class="flex-1">Ensemble Learning</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Specialised Topics
+                </p>
+                <ol>
+                    
+                    <li>
+                        <a href="/bit07/clustering/" class="side-link " data-chapter="clustering" >
+                            <span class="side-num">9a</span>
+                            <span class="flex-1">Clustering</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/dimensionality-reduction/" class="side-link " data-chapter="dimensionality-reduction" >
+                            <span class="side-num">9b</span>
+                            <span class="flex-1">Dimensionality Reduction</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/ml-workflows/" class="side-link " data-chapter="ml-workflows" >
+                            <span class="side-num">10</span>
+                            <span class="flex-1">ML Workflows</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                    <li>
+                        <a href="/bit07/neural-networks/" class="side-link " data-chapter="neural-networks" >
+                            <span class="side-num">11</span>
+                            <span class="flex-1">Neural Networks</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        
+                    </li>
+                    
+                </ol>
+                
+            </nav>
+        </aside>
+
+        <main id="content" class="min-w-0 flex-1">
+            
+
+            <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10 embed:px-4 embed:py-5 embed:sm:px-6">
+                
+                <h1 class="mb-8 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Embed in Canvas</h1>
+                
+
+                <div class="prose prose-slate max-w-none" id="article-body">
+                    
+<div class="not-prose">
+<p class="mb-8 max-w-3xl text-lg leading-relaxed text-slate-600">Generate an <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em]">&lt;iframe&gt;</code> snippet for any chapter and paste it into a Canvas page. Inside the iframe the site switches to a compact mode automatically: no header, sidebar or footer, just the chapter with a small contents menu.</p>
+
+<div class="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <!-- Options -->
+    <form id="embed-form" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" onsubmit="return false">
+        <div>
+            <label for="embed-page" class="mb-1.5 block text-sm font-semibold text-slate-700">Page</label>
+            <select id="embed-page" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200">
+                <option value="" data-title="Course overview">Course overview (all chapters)</option>
+                
+                <option value="introduction/" data-title="Chapter 1: Introduction" >Chapter 1 · Introduction</option>
+                
+                <option value="linear-regression/" data-title="Chapter 2: Linear Regression" selected>Chapter 2 · Linear Regression</option>
+                
+                <option value="logistic-regression/" data-title="Chapter 3: Logistic Regression" >Chapter 3 · Logistic Regression</option>
+                
+                <option value="hyperparameter-tuning/" data-title="Chapter 4: Hyperparameter Tuning" >Chapter 4 · Hyperparameter Tuning</option>
+                
+                <option value="imbalanced-data/" data-title="Chapter 5: Imbalanced Data" >Chapter 5 · Imbalanced Data</option>
+                
+                <option value="naive-bayes/" data-title="Chapter 6: Naïve Bayes" >Chapter 6 · Naïve Bayes</option>
+                
+                <option value="decision-trees/" data-title="Chapter 7: Decision Trees" >Chapter 7 · Decision Trees</option>
+                
+                <option value="ensemble-learning/" data-title="Chapter 8: Ensemble Learning" >Chapter 8 · Ensemble Learning</option>
+                
+                <option value="clustering/" data-title="Chapter 9a: Clustering" >Chapter 9a · Clustering</option>
+                
+                <option value="dimensionality-reduction/" data-title="Chapter 9b: Dimensionality Reduction" >Chapter 9b · Dimensionality Reduction</option>
+                
+                <option value="ml-workflows/" data-title="Chapter 10: ML Workflows" >Chapter 10 · ML Workflows</option>
+                
+                <option value="neural-networks/" data-title="Chapter 11: Neural Networks" >Chapter 11 · Neural Networks</option>
+                
+            </select>
+        </div>
+        <div>
+            <label for="embed-height" class="mb-1.5 block text-sm font-semibold text-slate-700">Height <span class="font-normal text-slate-500">(pixels)</span></label>
+            <input id="embed-height" type="number" min="300" max="3000" step="50" value="900" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200">
+            <p class="mt-1.5 text-xs text-slate-500">The chapter scrolls inside this frame. 800 to 1000 works well on most screens.</p>
+        </div>
+        <label class="flex items-start gap-3 text-sm text-slate-700">
+            <input id="embed-nav" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+            <span><span class="font-semibold">Show previous / next buttons</span><br><span class="text-slate-500">Turn off when every chapter has its own Canvas page and you use Canvas module navigation instead.</span></span>
+        </label>
+
+        <div class="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+            <p class="mb-2 font-semibold text-slate-800">How to add it in Canvas</p>
+            <ol class="list-decimal space-y-1 pl-5">
+                <li>Open or create a Page and click <strong>Edit</strong>.</li>
+                <li>Switch to the <strong>HTML editor</strong> (the <code class="rounded bg-white px-1">&lt;/&gt;</code> icon below the editor).</li>
+                <li>Paste the snippet and click <strong>Save</strong>.</li>
+            </ol>
+        </div>
+    </form>
+
+    <!-- Snippet + preview -->
+    <div class="min-w-0 space-y-6">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
+            <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Embed code</span>
+                <button id="embed-copy" type="button" class="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-primary-50">Copy snippet</button>
+            </div>
+            <pre data-no-copy class="m-0 whitespace-pre-wrap break-all rounded-none p-4 text-[0.8rem] leading-relaxed"><code id="embed-code"></code></pre>
+        </div>
+
+        <div>
+            <div class="mb-2 flex items-center justify-between text-sm">
+                <span class="font-semibold text-slate-700">Live preview</span>
+                <a id="embed-open" href="#" target="_blank" rel="noopener" class="font-medium text-primary-700 hover:underline">Open in new tab ↗</a>
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <iframe id="embed-preview" title="Embed preview" class="block w-full" style="height:600px;border:0" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var base = "https://cedrichermansbit.github.io/bit07" + '/';
+    var localBase = location.origin + "/bit07/";
+    var pageSel = document.getElementById('embed-page');
+    var heightIn = document.getElementById('embed-height');
+    var navIn = document.getElementById('embed-nav');
+    var codeEl = document.getElementById('embed-code');
+    var preview = document.getElementById('embed-preview');
+    var openLink = document.getElementById('embed-open');
+    var copyBtn = document.getElementById('embed-copy');
+    var lastPreview = '';
+
+    function render() {
+        var slug = pageSel.value;
+        var opt = pageSel.options[pageSel.selectedIndex];
+        var h = Math.max(300, Math.min(3000, parseInt(heightIn.value, 10) || 900));
+        var query = '?embed=1' + (navIn.checked ? '' : '&nav=0');
+        var src = base + slug + query;
+        var title = 'BIT07 Machine Learning - ' + opt.dataset.title;
+        codeEl.textContent =
+            '<iframe src="' + src + '" title="' + title + '" width="100%" height="' + h + '" ' +
+            'style="width: 100%; height: ' + h + 'px; border: 0;" loading="lazy" allowfullscreen="allowfullscreen" ' +
+            'allow="clipboard-write; fullscreen"></iframe>';
+        var local = localBase + slug + query;
+        if (local !== lastPreview) { preview.src = local; lastPreview = local; }
+        openLink.href = localBase + slug;
+    }
+    [pageSel, heightIn, navIn].forEach(function (el) {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+    });
+    copyBtn.addEventListener('click', function () {
+        window.copyText(codeEl.textContent).then(
+            function () { window.flashButton(copyBtn, 'Copied!'); },
+            function () { window.flashButton(copyBtn, 'Select and copy manually'); }
+        );
+    });
+    render();
+});
+</script>
+
+                </div>
+
+                
+            </article>
+
+            <footer id="footer" class="border-t border-slate-200 embed:hidden">
+                <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+                    <p>&copy; 2025 BIT07 Machine Learning · Cedric Hermans</p>
+                    <p class="flex gap-4">
+                        <a href="/bit07/embed/" class="hover:text-primary-600">Embed in Canvas</a>
+                        <a href="https://github.com/CedricHermansBIT/bit07" class="hover:text-primary-600" target="_blank" rel="noopener">GitHub</a>
+                    </p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Floating Code Examples Toggle Button -->
+    <button id="code-examples-toggle" type="button" aria-label="Open code examples" aria-controls="code-examples-panel"
+            class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-primary-700">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        <span class="hidden md:inline">Python examples</span>
+    </button>
+
+    <!-- Off-canvas Code Examples Panel -->
+    <div id="code-examples-panel" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-labelledby="code-examples-title">
+        <div id="code-examples-backdrop" class="absolute inset-0 bg-slate-900/40"></div>
+        <aside class="absolute right-0 top-0 flex h-full w-full flex-col border-l border-slate-200 bg-white shadow-2xl md:w-[38rem]">
+            <div class="flex items-center justify-between border-b border-slate-200 p-4">
+                <h2 id="code-examples-title" class="text-lg font-semibold text-slate-800">Python examples</h2>
+                <button id="code-examples-close" type="button" class="icon-btn" aria-label="Close">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="code-examples-content" class="flex-1 space-y-6 overflow-y-auto p-4">
+                <!-- Injected dynamically by interactive.js -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="/bit07/assets/js/site.js"></script>
+    <script src="/bit07/assets/js/interactive.js"></script>
+</body>
+</html>
