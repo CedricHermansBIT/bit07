@@ -1,16 +1,15 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 2: Linear Regression</h2>
-    <p class="text-gray-700 leading-relaxed">Linear regression is a fundamental supervised learning algorithm used for regression tasks. It aims to model the linear relationship between one or more independent variables (features) and a continuous dependent variable (the target). Despite its simplicity, it is a powerful and interpretable tool for understanding relationships in biological data.</p>
+<div class="chapter-lead">
+    <p>Linear regression is a fundamental supervised learning algorithm used for regression tasks. It aims to model the linear relationship between one or more independent variables (features) and a continuous dependent variable (the target). Despite its simplicity, it is a powerful and interpretable tool for understanding relationships in biological data.</p>
 </div>
 
 <!-- Core Concepts Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
+<div class="card">
     <h3 class="text-2xl font-bold text-gray-800 mb-6 mt-4 border-b pb-3">The Linear Regression Model</h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -44,7 +43,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 </div>
 
 <!-- Interactive Demo -->
-<div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+<div class="card demo-card">
     <h3 class="text-xl font-bold text-gray-800 mb-4 mt-4">🔬 Interactive Demo: Adjust the Model Parameters</h3>
     <p class="text-gray-600 mb-4">Adjust the parameters (<code class="text-sm">θ₀</code> and <code class="text-sm">θ₁</code>) to see how the regression line fits the data points.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -75,7 +74,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 
 
 <!-- Gradient Descent Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
+<div class="card">
     <h3 class="text-2xl font-bold text-gray-800 mb-4 mt-4">⚙️ Gradient Descent: Finding the Bottom of the Hill</h3>
     <p class="text-gray-700 mb-6">We use a powerful optimization algorithm called Gradient Descent to find the values for θ₀ and θ₁ that minimize the cost function J(θ).</p>
     <div class="highlight">
@@ -88,8 +87,55 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
     <img src="{{ '/assets/images/Gradient_descent.gif' | url }}" alt="Gradient Descent Visualization" class="w-half mx-auto mt-4">
 </div>
 
+<!-- Interactive: gradient descent -->
+<div class="card demo-card">
+    <h3>Interactive: Gradient Descent in Action</h3>
+    <p>The left plot is the cost landscape J(θ₀, θ₁) seen from above: darker means lower cost. Every red dot is one gradient descent step. Watch how the <strong>learning rate</strong> changes the path, and what <strong>feature scaling</strong> does to the shape of the valley.</p>
+    <div id="gd-demo" class="interactive-demo not-prose">
+        <div class="mb-4 grid gap-4 sm:grid-cols-2">
+            <div>
+                <label class="demo-label" for="gd-lr">Learning rate α = <span data-lr-value class="font-mono text-primary-700"></span></label>
+                <input id="gd-lr" type="range" min="0" max="100" step="1" value="46" class="parameter-slider" data-lr>
+                <div class="mt-1 flex justify-between text-xs text-slate-400"><span>tiny steps</span><span>huge steps</span></div>
+            </div>
+            <div class="flex flex-col justify-between gap-3">
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-primary-600" data-scale>
+                    <span><strong>Standardize</strong> the feature (z-score)</span>
+                </label>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="btn-primary btn-sm" data-play>▶ Run</button>
+                    <button type="button" class="btn-secondary btn-sm" data-step>Step</button>
+                    <button type="button" class="btn-secondary btn-sm" data-reset>Reset</button>
+                </div>
+            </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+            <div>
+                <p class="mb-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Cost landscape (log scale)</p>
+                <div data-contour class="h-[280px] w-full"></div>
+            </div>
+            <div>
+                <p class="mb-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Current model</p>
+                <div data-fit class="h-[280px] w-full"></div>
+            </div>
+        </div>
+        <p class="mt-3 text-center font-mono text-xs text-slate-600" data-stats></p>
+        <p class="demo-status mt-3" data-message></p>
+        <details class="mt-3 text-sm text-slate-600">
+            <summary class="cursor-pointer font-medium text-slate-700">Things to try</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+                <li>Run with the default settings: the valley is a long, narrow ravine, so the descent zig-zags and crawls.</li>
+                <li>Drag the learning rate to the right until the path <strong>diverges</strong>.</li>
+                <li>Tick <strong>Standardize</strong>: the valley becomes round and gradient descent converges in a handful of steps, even with a large learning rate.</li>
+            </ul>
+        </details>
+    </div>
+</div>
+<script src="{{ '/assets/js/demos/gradient-descent.js' | url }}"></script>
+
 <!-- Data Pre-processing Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
+<div class="card">
     <h3 class="text-2xl font-bold text-gray-800 mb-4 mt-4">🧹 Data Pre-processing: Preparing Data for Modeling</h3>
     <p class="text-gray-700 mb-6">Real-world biological data is rarely "plug-and-play". Proper pre-processing is often more critical for model performance than the choice of algorithm itself.</p>
     <div class="space-y-6">
@@ -113,7 +159,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 </div>
 
 <!-- Bias-Variance and Regularization Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
+<div class="card">
     <h3 class="text-2xl font-bold text-gray-800 mb-4 mt-4">🎯 The Bias-Variance Trade-off & Regularization</h3>
     <p class="text-gray-700 mb-4">A central challenge in machine learning is navigating the trade-off between a model that is too simple (<strong>high bias, underfitting</strong>) and one that is too complex and learns the noise in the data (<strong>high variance, overfitting</strong>). This is especially true in bioinformatics, where we often have many features (e.g., genes) and few samples (e.g., patients).</p>
     <p class="text-gray-700 mb-6"><strong>Regularization</strong> is the primary technique to combat overfitting. It works by adding a penalty to the cost function that discourages the model's parameters (θ) from becoming too large.</p>
@@ -135,7 +181,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 </div>
 
 <!-- Improved Ridge vs Lasso Visualization Section -->
-<div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+<div class="card demo-card">
   <h3 class="text-xl font-bold text-gray-800 mb-4 mt-4">🔍 Interactive: Ridge vs Lasso Regularization</h3>
   <p class="text-gray-700 mb-4">
     See how the total loss J(θ) = MSE(θ) + α·Penalty(θ) changes with the regularization type and strength.
@@ -144,7 +190,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
   The white cross indicates the most optimal model without regularization, the red dot is the most optimal model with regulariztaion.
 </p>
 
-  <div class="grid grid-cols-2 md:grid-cols-2 gap-4 mb-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
     <div class="">
       <div class="space-y-4">
         <div>
@@ -215,7 +261,7 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
 
 
 <!-- Multivariate Linear Regression -->
-<div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+<div class="card">
     <h3 class="text-xl font-bold text-gray-800 mb-4 mt-4">📈 Multivariate Linear Regression</h3>
     <p class="text-gray-700 mb-4">In many biological applications, we have multiple features that influence the target variable. Multivariate linear regression extends the simple linear model to accommodate multiple input features.</p>
     <div class="bg-gray-100 rounded-lg p-4 font-mono text-center mb-4">
@@ -225,13 +271,9 @@ title: "Chapter 2: Linear Regression - Modeling Biological Relationships"
     <p class="text-gray-700">The principles of cost minimization, gradient descent, and regularization apply similarly in the multivariate case, allowing us to build robust models even with many features.</p>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">You now understand how to build, optimize, and regularize a linear regression model. The next step is to adapt these ideas for classification problems.</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/logistic-regression/' | url }}" class="btn-primary">Next: Logistic Regression →</a>
-        <a href="{{ '/introduction/' | url }}" class="btn-secondary">← Previous: Introduction</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>You now understand how to build, optimize, and regularize a linear regression model. The next step is to adapt these ideas for classification problems.</p>
 </div>
 
 <script>

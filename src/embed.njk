@@ -1,0 +1,105 @@
+---
+layout: base.njk
+title: "Embed in Canvas"
+permalink: /embed/
+---
+
+<div class="not-prose">
+<p class="mb-8 max-w-3xl text-lg leading-relaxed text-slate-600">Generate an <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em]">&lt;iframe&gt;</code> snippet for any chapter and paste it into a Canvas page. Inside the iframe the site switches to a compact mode automatically: no header, sidebar or footer, just the chapter with a small contents menu.</p>
+
+<div class="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <!-- Options -->
+    <form id="embed-form" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" onsubmit="return false">
+        <div>
+            <label for="embed-page" class="mb-1.5 block text-sm font-semibold text-slate-700">Page</label>
+            <select id="embed-page" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200">
+                <option value="" data-title="Course overview">Course overview (all chapters)</option>
+                {% for c in course.chapters %}
+                <option value="{{ c.slug }}/" data-title="Chapter {{ c.num }}: {{ c.short }}" {% if loop.index == 2 %}selected{% endif %}>Chapter {{ c.num }} · {{ c.short }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="embed-height" class="mb-1.5 block text-sm font-semibold text-slate-700">Height <span class="font-normal text-slate-500">(pixels)</span></label>
+            <input id="embed-height" type="number" min="300" max="3000" step="50" value="900" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200">
+            <p class="mt-1.5 text-xs text-slate-500">The chapter scrolls inside this frame. 800 to 1000 works well on most screens.</p>
+        </div>
+        <label class="flex items-start gap-3 text-sm text-slate-700">
+            <input id="embed-nav" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+            <span><span class="font-semibold">Show previous / next buttons</span><br><span class="text-slate-500">Turn off when every chapter has its own Canvas page and you use Canvas module navigation instead.</span></span>
+        </label>
+
+        <div class="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+            <p class="mb-2 font-semibold text-slate-800">How to add it in Canvas</p>
+            <ol class="list-decimal space-y-1 pl-5">
+                <li>Open or create a Page and click <strong>Edit</strong>.</li>
+                <li>Switch to the <strong>HTML editor</strong> (the <code class="rounded bg-white px-1">&lt;/&gt;</code> icon below the editor).</li>
+                <li>Paste the snippet and click <strong>Save</strong>.</li>
+            </ol>
+        </div>
+    </form>
+
+    <!-- Snippet + preview -->
+    <div class="min-w-0 space-y-6">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
+            <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Embed code</span>
+                <button id="embed-copy" type="button" class="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-primary-50">Copy snippet</button>
+            </div>
+            <pre data-no-copy class="m-0 whitespace-pre-wrap break-all rounded-none p-4 text-[0.8rem] leading-relaxed"><code id="embed-code"></code></pre>
+        </div>
+
+        <div>
+            <div class="mb-2 flex items-center justify-between text-sm">
+                <span class="font-semibold text-slate-700">Live preview</span>
+                <a id="embed-open" href="#" target="_blank" rel="noopener" class="font-medium text-primary-700 hover:underline">Open in new tab ↗</a>
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <iframe id="embed-preview" title="Embed preview" class="block w-full" style="height:600px;border:0" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var base = {{ course.url | dump | safe }} + '/';
+    var localBase = location.origin + "{{ '/' | url }}";
+    var pageSel = document.getElementById('embed-page');
+    var heightIn = document.getElementById('embed-height');
+    var navIn = document.getElementById('embed-nav');
+    var codeEl = document.getElementById('embed-code');
+    var preview = document.getElementById('embed-preview');
+    var openLink = document.getElementById('embed-open');
+    var copyBtn = document.getElementById('embed-copy');
+    var lastPreview = '';
+
+    function render() {
+        var slug = pageSel.value;
+        var opt = pageSel.options[pageSel.selectedIndex];
+        var h = Math.max(300, Math.min(3000, parseInt(heightIn.value, 10) || 900));
+        var query = '?embed=1' + (navIn.checked ? '' : '&nav=0');
+        var src = base + slug + query;
+        var title = 'BIT07 Machine Learning - ' + opt.dataset.title;
+        codeEl.textContent =
+            '<iframe src="' + src + '" title="' + title + '" width="100%" height="' + h + '" ' +
+            'style="width: 100%; height: ' + h + 'px; border: 0;" loading="lazy" allowfullscreen="allowfullscreen" ' +
+            'allow="clipboard-write; fullscreen"></iframe>';
+        var local = localBase + slug + query;
+        if (local !== lastPreview) { preview.src = local; lastPreview = local; }
+        openLink.href = localBase + slug;
+    }
+    [pageSel, heightIn, navIn].forEach(function (el) {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+    });
+    copyBtn.addEventListener('click', function () {
+        window.copyText(codeEl.textContent).then(
+            function () { window.flashButton(copyBtn, 'Copied!'); },
+            function () { window.flashButton(copyBtn, 'Select and copy manually'); }
+        );
+    });
+    render();
+});
+</script>

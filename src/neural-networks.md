@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 11: Neural Networks and Deep Learning"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-gray-50 to-slate-100 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 11: Neural Networks & Deep Learning</h2>
-    <p class="text-gray-700 leading-relaxed">While models like Random Forests are powerful, they can be limited in their ability to capture the extraordinarily complex patterns in biological data (e.g., predicting protein structure from a sequence). To tackle these challenges, we turn to <strong>Artificial Neural Networks (ANNs)</strong>, the core of deep learning.</p>
+<div class="chapter-lead">
+    <p>While models like Random Forests are powerful, they can be limited in their ability to capture the extraordinarily complex patterns in biological data (e.g., predicting protein structure from a sequence). To tackle these challenges, we turn to <strong>Artificial Neural Networks (ANNs)</strong>, the core of deep learning.</p>
 </div>
 
 <!-- 1. The Perceptron -->
@@ -375,15 +374,11 @@ const modelFunc = tf.model({inputs, outputs});</code></pre>
     <p class="text-xs text-gray-500 dark:text-gray-400">Modern systems are often hybrids (e.g., CNN front‑ends feeding Transformers, graph‑aware attention blocks, or variational autoencoder cores in generative pipelines).</p>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">The End!</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">You did it! You have made it to the end of the Machine Learning course.</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/ml-workflows/' | url }}" class="btn-secondary">← Previous: ML Workflows</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>The End!</h3>
+    <p>You did it! You have made it to the end of the Machine Learning course.</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

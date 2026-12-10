@@ -54,7 +54,7 @@ title: "Unsupervised Learning"
 </div>
 
 <!-- Interactive Clustering Demo -->
-<div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+<div class="card demo-card">
     <h3 class="text-xl font-bold text-gray-800 mb-4">🔬 Interactive Demo: Gene Expression Clustering</h3>
     <p class="text-gray-600 mb-4">Explore how different clustering algorithms group gene expression data:</p>
     
@@ -119,7 +119,7 @@ title: "Unsupervised Learning"
 </div>
 
 <!-- Interactive PCA Demo -->
-<div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+<div class="card demo-card">
     <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Interactive Demo: PCA Visualization</h3>
     <p class="text-gray-600 mb-4">See how PCA reduces dimensionality while preserving variance:</p>
     

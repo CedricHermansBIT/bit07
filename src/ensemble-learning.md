@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 8: Ensemble Learning - The Power of Many"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 8: Ensemble Learning - The Power of Many</h2>
-    <p class="text-gray-700 leading-relaxed">Instead of relying on a single model, what if we combined the predictions of several? This is the core idea behind <strong>Ensemble Learning</strong>. The central principle is that a diverse group of models, when combined, can achieve better performance and robustness than any single model on its own.</p>
+<div class="chapter-lead">
+    <p>Instead of relying on a single model, what if we combined the predictions of several? This is the core idea behind <strong>Ensemble Learning</strong>. The central principle is that a diverse group of models, when combined, can achieve better performance and robustness than any single model on its own.</p>
 </div>
 
 <!-- 1. The Wisdom of Crowds -->
@@ -80,16 +79,11 @@ title: "Chapter 8: Ensemble Learning - The Power of Many"
      <div class="highlight mt-4"><strong>Key Idea:</strong> Stacking works best when the base models are fundamentally different and make different kinds of errors. The meta-learner's job is to learn the strengths and weaknesses of each base model.</div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">What if we don't have classes? Then we can cluster!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/clustering/' | url }}" class="btn-primary">Next: Clustering →</a>
-        <a href="{{ '/decision-trees/' | url }}" class="btn-secondary">← Previous: Decision-trees</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>What if we don't have classes? Then we can cluster!</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- 1. WISDOM OF CROWDS DEMO ---

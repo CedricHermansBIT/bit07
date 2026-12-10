@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 4: Optimizing Model Performance - Hyperparameter Tuning"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 4: Hyperparameter Tuning</h2>
-    <p class="text-gray-700 leading-relaxed">While model parameters (like the <code>θ</code> coefficients) are learned from the data during training, there is another class of parameters that are not. These are called <strong>hyperparameters</strong>, the "dials" and "knobs" that you, the practitioner, set <em>before</em> the training process begins to control the model's behavior.</p>
+<div class="chapter-lead">
+    <p>While model parameters (like the <code>θ</code> coefficients) are learned from the data during training, there is another class of parameters that are not. These are called <strong>hyperparameters</strong>, the "dials" and "knobs" that you, the practitioner, set <em>before</em> the training process begins to control the model's behavior.</p>
 </div>
 
 <!-- What are Hyperparameters? -->
@@ -22,6 +21,34 @@ title: "Chapter 4: Optimizing Model Performance - Hyperparameter Tuning"
     </ul>
     <div class="alert-info mt-4">Finding the optimal set of hyperparameters is a process known as <strong>hyperparameter tuning</strong> or <strong>hyperparameter optimization</strong>.</div>
 </div>
+
+<!-- Interactive: validation curve -->
+<div class="card demo-card">
+    <h3>Interactive: Underfitting vs. Overfitting</h3>
+    <p>The degree of a polynomial model is a classic hyperparameter. Increase it and the model becomes more flexible. Training error keeps dropping, but at some point the <strong>validation error</strong> starts rising again: the model is memorising noise. Tuning means finding the bottom of that validation curve.</p>
+    <div id="vc-demo" class="interactive-demo not-prose">
+        <div class="mb-4 flex flex-wrap items-end gap-4">
+            <div class="min-w-[14rem] flex-1">
+                <label class="demo-label" for="vc-degree">Polynomial degree = <span data-degree-value class="font-mono text-primary-700"></span></label>
+                <input id="vc-degree" type="range" min="1" max="12" step="1" value="1" class="parameter-slider" data-degree>
+                <div class="mt-1 flex justify-between text-xs text-slate-400"><span>simple</span><span>flexible</span></div>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" data-new>🎲 New sample</button>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+            <div>
+                <p class="mb-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Model fit</p>
+                <div data-fit class="h-[340px] w-full"></div>
+            </div>
+            <div>
+                <p class="mb-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Validation curve</p>
+                <div data-curve class="h-[340px] w-full"></div>
+            </div>
+        </div>
+        <p class="demo-status mt-3" data-verdict></p>
+    </div>
+</div>
+<script src="{{ '/assets/js/demos/validation-curve.js' | url }}"></script>
 
 <!-- Search Strategies -->
 <div class="card mb-8">
@@ -125,20 +152,15 @@ title: "Chapter 4: Optimizing Model Performance - Hyperparameter Tuning"
     <ul class="space-y-2">
         <li><strong>Grid Search:</strong> Best for small, discrete search spaces. Guarantees finding the best combination within the grid but can be very slow.</li>
         <li><strong>Random Search:</strong> More efficient for larger search spaces and often finds a better model in less time. The preferred choice in most cases.</li>
-        <li><strong>Bayesian Optimization:</strong> An intelligent search method that is often the most efficient for computationally expensive models (like deep neural networks). Libraries like `scikit-optimize` provide this.</li>
+        <li><strong>Bayesian Optimization:</strong> An intelligent search method that is often the most efficient for computationally expensive models (like deep neural networks). Libraries like <code>scikit-optimize</code> provide this.</li>
     </ul>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Now we can tune our models to perform better, but sometimes having unequal amount of samples per class can be a problem, up next: imbalanced data!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/imbalanced-data/' | url }}" class="btn-primary">Next: Imbalanced data →</a>
-        <a href="{{ '/logistic-regression/' | url }}" class="btn-secondary">← Previous: Logistic Regression</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Now we can tune our models to perform better, but sometimes having unequal amount of samples per class can be a problem, up next: imbalanced data!</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const plotDiv = document.getElementById('search-space-plot');

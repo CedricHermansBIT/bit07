@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 9: Unsupervised Learning - Clustering"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-sky-50 to-blue-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 9: Unsupervised Learning - Clustering</h2>
-    <p class="text-gray-700 leading-relaxed">In all previous chapters, we used labeled data to train our models. But what if we have no labels? <strong>Unsupervised Learning</strong> provides tools to extract meaningful insights from unlabeled data. This chapter focuses on its most fundamental task: <strong>Clustering</strong>, the process of finding natural groups in data.</p>
+<div class="chapter-lead">
+    <p>In all previous chapters, we used labeled data to train our models. But what if we have no labels? <strong>Unsupervised Learning</strong> provides tools to extract meaningful insights from unlabeled data. This chapter focuses on its most fundamental task: <strong>Clustering</strong>, the process of finding natural groups in data.</p>
 </div>
 
 <!-- 1. What is Clustering? -->
@@ -28,7 +27,7 @@ title: "Chapter 9: Unsupervised Learning - Clustering"
 <!-- 2. K-Means Clustering -->
 <div class="card mb-8">
     <h3 class="text-2xl font-bold text-gray-800 mb-4">Partitioning Clustering: K-Means</h3>
-    <p class="text-gray-700 mb-4">K-Means is the most popular partitioning algorithm. It aims to partition data into a pre-defined number of clusters (`k`), where each point belongs to the cluster with the nearest mean (the "centroid").</p>
+    <p class="text-gray-700 mb-4">K-Means is the most popular partitioning algorithm. It aims to partition data into a pre-defined number of clusters (<code>k</code>), where each point belongs to the cluster with the nearest mean (the "centroid").</p>
 
     <h4 class="text-xl font-bold text-gray-800 mt-6 mb-4">Interactive Demo: The K-Means Algorithm Step-by-Step</h4>
     <p class="text-gray-600 mb-4">You are the algorithm! Step through the process to see how K-Means finds its clusters. The goal is to group the three "gene modules" in this synthetic expression data.</p>
@@ -44,8 +43,8 @@ title: "Chapter 9: Unsupervised Learning - Clustering"
         </div>
     </div>
 
-    <h4 class="text-xl font-bold text-gray-800 mt-8 mb-4">The Crucial Question: How to Choose `k`?</h4>
-    <p class="text-gray-600 mb-4">The main challenge of K-Means is that you must specify the number of clusters, `k`, in advance. Two common methods help guide this choice:</p>
+    <h4 class="text-xl font-bold text-gray-800 mt-8 mb-4">The Crucial Question: How to Choose <code>k</code>?</h4>
+    <p class="text-gray-600 mb-4">The main challenge of K-Means is that you must specify the number of clusters, <code>k</code>, in advance. Two common methods help guide this choice:</p>
     <div class="interactive-demo grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
         <div>
             <label class="block text-sm font-medium">Number of Clusters (k)</label>
@@ -83,16 +82,11 @@ title: "Chapter 9: Unsupervised Learning - Clustering"
      </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Unsupervised learning is more than just clustering, we can also perform dimensionality reduction!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/dimensionality-reduction/' | url }}" class="btn-primary">Next: Dimensionality Reduction →</a>
-        <a href="{{ '/ensemble-learning/' | url }}" class="btn-secondary">← Previous: Ensemble Learning</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Unsupervised learning is more than just clustering, we can also perform dimensionality reduction!</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.7.0/dist/simple-statistics.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

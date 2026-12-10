@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 9: Unsupervised Learning - Dimensionality Reduction"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 9: Unsupervised Learning - Dimensionality Reduction</h2>
-    <p class="text-gray-700 leading-relaxed">Modern bioinformatics datasets are often high-dimensional (e.g., an RNA-seq experiment can measure >20,000 genes). This presents several challenges, collectively known as the <strong>"Curse of Dimensionality,"</strong> making it hard to find patterns, visualize data, and train effective models. Dimensionality reduction is the process of transforming data into a lower-dimensional space while retaining as much meaningful information as possible.</p>
+<div class="chapter-lead">
+    <p>Modern bioinformatics datasets are often high-dimensional (e.g., an RNA-seq experiment can measure >20,000 genes). This presents several challenges, collectively known as the <strong>"Curse of Dimensionality,"</strong> making it hard to find patterns, visualize data, and train effective models. Dimensionality reduction is the process of transforming data into a lower-dimensional space while retaining as much meaningful information as possible.</p>
 </div>
 
 <!-- 1. Principal Component Analysis (PCA) -->
@@ -60,16 +59,11 @@ title: "Chapter 9: Unsupervised Learning - Dimensionality Reduction"
     </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Let's automate a lot of the in between steps!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/ml-workflows/' | url }}" class="btn-primary">Next: ML Workflows →</a>
-        <a href="{{ '/clustering/' | url }}" class="btn-secondary">← Previous: Clustering</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Let's automate a lot of the in between steps!</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- PCA STEP-BY-STEP DEMO ---

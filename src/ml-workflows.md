@@ -3,10 +3,8 @@ layout: base.njk
 title: "Chapter 10: Building Robust ML Workflows"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-gray-50 to-slate-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 10: Building Robust ML Workflows</h2>
-    <p class="text-gray-700 leading-relaxed">As models become more complex, the number of pre-processing steps (scaling, encoding, imputation) can become unwieldy. Performing these steps manually is not only tedious but is a major source of a critical error known as <strong>data leakage</strong>, which can completely invalidate your results.</p>
+<div class="chapter-lead">
+    <p>As models become more complex, the number of pre-processing steps (scaling, encoding, imputation) can become unwieldy. Performing these steps manually is not only tedious but is a major source of a critical error known as <strong>data leakage</strong>, which can completely invalidate your results.</p>
 </div>
 
 <!-- 1. The #1 Pitfall: Data Leakage -->
@@ -50,7 +48,7 @@ title: "Chapter 10: Building Robust ML Workflows"
 <!-- 3. The Solution: Pipelines and ColumnTransformers -->
 <div class="card mb-8">
     <h3 class="text-2xl font-bold text-gray-800 mb-4">The Gold Standard: Pipelines and ColumnTransformers</h3>
-    <p class="text-gray-700 mb-4">Scikit-learn provides a powerful toolkit for creating robust, reproducible, and leak-proof workflows. The two essential components are `Pipeline` and `ColumnTransformer`.</p>
+    <p class="text-gray-700 mb-4">Scikit-learn provides a powerful toolkit for creating robust, reproducible, and leak-proof workflows. The two essential components are <code>Pipeline</code> and <code>ColumnTransformer</code>.</p>
 
     <div class="bg-gray-50 p-4 rounded-lg border">
         <h4 class="font-semibold text-center mb-4">Visualizing a Full Workflow</h4>
@@ -88,8 +86,8 @@ title: "Chapter 10: Building Robust ML Workflows"
 
 <!-- 4. FeatureUnion -->
 <div class="card mb-8">
-    <h3 class="text-xl font-bold text-gray-800 mb-4">Advanced Technique: `FeatureUnion`</h3>
-    <p class="text-gray-700 mb-4">While `ColumnTransformer` applies different steps to different columns, `FeatureUnion` applies different transformers to the *same* columns in parallel and then concatenates their outputs. This is a powerful technique for feature engineering.</p>
+    <h3 class="text-xl font-bold text-gray-800 mb-4">Advanced Technique: <code>FeatureUnion</code></h3>
+    <p class="text-gray-700 mb-4">While <code>ColumnTransformer</code> applies different steps to different columns, <code>FeatureUnion</code> applies different transformers to the *same* columns in parallel and then concatenates their outputs. This is a powerful technique for feature engineering.</p>
     <div class="bg-gray-50 p-4 rounded-lg border">
         <h4 class="font-semibold text-center mb-4">ColumnTransformer vs. FeatureUnion</h4>
         <div class="grid grid-cols-2 gap-4 text-center text-sm">
@@ -121,13 +119,9 @@ title: "Chapter 10: Building Robust ML Workflows"
     </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Now that we have seen the basics of Machine Learning, you can walk. Let's make a small jog into the world of Neural Networks</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/neural-networks/' | url }}" class="btn-primary">Next: Neural Networks →</a>
-        <a href="{{ '/dimensionality-reduction/' | url }}" class="btn-secondary">← Previous: Dimensionality Reduction</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Now that we have seen the basics of Machine Learning, you can walk. Let's make a small jog into the world of Neural Networks</p>
 </div>
 
 <script>

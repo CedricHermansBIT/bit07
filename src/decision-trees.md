@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 7: Decision Trees"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 7: Decision Trees</h2>
-    <p class="text-gray-700 leading-relaxed">Decision Trees are among the most intuitive and interpretable models in machine learning. They make predictions by learning a hierarchy of simple "if/then/else" questions based on the features in the data, creating a model that is easy to visualize and understand.</p>
+<div class="chapter-lead">
+    <p>Decision Trees are among the most intuitive and interpretable models in machine learning. They make predictions by learning a hierarchy of simple "if/then/else" questions based on the features in the data, creating a model that is easy to visualize and understand.</p>
 </div>
 
 <!-- 1. Tree Structure -->
@@ -147,16 +146,11 @@ title: "Chapter 7: Decision Trees"
     </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">What is better than 1 tree you might ask? Multiple trees! (But can be other models as well!)</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/ensemble-learing/' | url }}" class="btn-primary">Next: Ensemble learning →</a>
-        <a href="{{ '/naive-bayes/' | url }}" class="btn-secondary">← Previous: Naive Bayes</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>What is better than 1 tree you might ask? Multiple trees! (But can be other models as well!)</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- INTERACTIVE SPLIT FINDER DEMO ---

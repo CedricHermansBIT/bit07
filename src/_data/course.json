@@ -1,0 +1,153 @@
+{
+  "title": "BIT07 Machine Learning",
+  "subtitle": "Machine Learning for Bioinformatics",
+  "author": "Cedric Hermans",
+  "url": "https://cedrichermansbit.github.io/bit07",
+  "repo": "https://github.com/CedricHermansBIT/bit07",
+  "parts": [
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "summary": "Core concepts, linear models and classification basics.",
+      "badge": "bg-sky-100 text-sky-800",
+      "dot": "bg-sky-500"
+    },
+    {
+      "id": "optimisation",
+      "name": "Optimisation",
+      "summary": "Tuning models and handling real-world data challenges.",
+      "badge": "bg-violet-100 text-violet-800",
+      "dot": "bg-violet-500"
+    },
+    {
+      "id": "models",
+      "name": "More Models",
+      "summary": "Probabilistic models, decision trees and ensemble methods.",
+      "badge": "bg-emerald-100 text-emerald-800",
+      "dot": "bg-emerald-500"
+    },
+    {
+      "id": "specialised",
+      "name": "Specialised Topics",
+      "summary": "Unsupervised learning, robust workflows and neural networks.",
+      "badge": "bg-amber-100 text-amber-800",
+      "dot": "bg-amber-500"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "introduction",
+      "num": "1",
+      "part": "foundations",
+      "title": "Introduction to Machine Learning",
+      "short": "Introduction",
+      "description": "Learn the fundamentals of machine learning paradigms and how ML differs from traditional programming.",
+      "tags": ["Learning paradigms", "Project lifecycle", "Bioinformatics applications"]
+    },
+    {
+      "slug": "linear-regression",
+      "num": "2",
+      "part": "foundations",
+      "title": "Linear Regression",
+      "short": "Linear Regression",
+      "subtitle": "Modeling biological relationships",
+      "description": "Model biological relationships with linear regression. Master gradient descent, preprocessing and regularization.",
+      "tags": ["Gradient descent", "Regularization", "Bias-variance"]
+    },
+    {
+      "slug": "logistic-regression",
+      "num": "3",
+      "part": "foundations",
+      "title": "Logistic Regression",
+      "short": "Logistic Regression",
+      "subtitle": "From prediction to classification",
+      "description": "Move from prediction to classification. Understand the sigmoid function and evaluation metrics.",
+      "tags": ["Sigmoid function", "Odds ratios", "Multi-class"]
+    },
+    {
+      "slug": "hyperparameter-tuning",
+      "num": "4",
+      "part": "optimisation",
+      "title": "Hyperparameter Tuning",
+      "short": "Hyperparameter Tuning",
+      "subtitle": "Optimizing model performance",
+      "description": "Optimize model performance through systematic hyperparameter tuning and cross-validation.",
+      "tags": ["Grid search", "Cross-validation", "Model selection"]
+    },
+    {
+      "slug": "imbalanced-data",
+      "num": "5",
+      "part": "optimisation",
+      "title": "Working with Imbalanced Data",
+      "short": "Imbalanced Data",
+      "description": "Handle datasets with unequal class representation using sampling techniques and appropriate metrics.",
+      "tags": ["SMOTE", "Resampling", "Evaluation"]
+    },
+    {
+      "slug": "naive-bayes",
+      "num": "6",
+      "part": "models",
+      "title": "Naïve Bayes Classifiers",
+      "short": "Naïve Bayes",
+      "description": "Probabilistic classifiers based on Bayes' theorem, with practical applications.",
+      "tags": ["Bayes' theorem", "Generative models", "Log probabilities"]
+    },
+    {
+      "slug": "decision-trees",
+      "num": "7",
+      "part": "models",
+      "title": "Decision Trees",
+      "short": "Decision Trees",
+      "description": "Build interpretable tree-based models and understand splitting criteria and pruning.",
+      "tags": ["Information gain", "Pruning", "Interpretability"]
+    },
+    {
+      "slug": "ensemble-learning",
+      "num": "8",
+      "part": "models",
+      "title": "Ensemble Learning",
+      "short": "Ensemble Learning",
+      "subtitle": "The power of many",
+      "description": "Combine multiple models through bagging, boosting and stacking.",
+      "tags": ["Random forest", "Boosting", "Stacking"]
+    },
+    {
+      "slug": "clustering",
+      "num": "9a",
+      "part": "specialised",
+      "title": "Clustering",
+      "short": "Clustering",
+      "subtitle": "Unsupervised learning, part 1",
+      "description": "Find natural groups in unlabeled data with k-means and hierarchical clustering.",
+      "tags": ["K-means", "Hierarchical", "Silhouette score"]
+    },
+    {
+      "slug": "dimensionality-reduction",
+      "num": "9b",
+      "part": "specialised",
+      "title": "Dimensionality Reduction",
+      "short": "Dimensionality Reduction",
+      "subtitle": "Unsupervised learning, part 2",
+      "description": "Tame high-dimensional data with PCA and related techniques for visualization and modeling.",
+      "tags": ["PCA", "Curse of dimensionality", "t-SNE"]
+    },
+    {
+      "slug": "ml-workflows",
+      "num": "10",
+      "part": "specialised",
+      "title": "Building Robust ML Workflows",
+      "short": "ML Workflows",
+      "description": "Build robust pipelines that avoid data leakage and handle missing data and mixed data types.",
+      "tags": ["Pipelines", "Data leakage", "Missing data"]
+    },
+    {
+      "slug": "neural-networks",
+      "num": "11",
+      "part": "specialised",
+      "title": "Neural Networks & Deep Learning",
+      "short": "Neural Networks",
+      "description": "Feedforward networks, backpropagation and an introduction to modern architectures.",
+      "tags": ["Perceptron", "Backpropagation", "CNNs & RNNs"]
+    }
+  ]
+}

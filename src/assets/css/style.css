@@ -2,122 +2,263 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom base styles */
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
   }
 
-  body {
-    @apply bg-gradient-to-br from-slate-50 to-blue-50 text-gray-800;
+  [id] {
+    scroll-margin-top: 5rem;
   }
 
-  code {
-    @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono;
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace;
   }
 
   pre {
-    @apply bg-gray-900 text-gray-100 rounded-lg overflow-x-auto;
+    @apply overflow-x-auto rounded-xl bg-slate-900 text-slate-100;
   }
 
   pre code {
-    @apply bg-transparent text-inherit p-0;
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  input[type='range'] {
+    accent-color: theme('colors.primary.600');
   }
 }
 
-/* Custom components */
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
 @layer components {
+  /* Buttons */
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2 font-semibold text-white no-underline shadow-sm transition-colors hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600;
   }
 
   .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-primary-600 font-semibold py-2 px-4 rounded-lg border border-primary-200 transition-colors duration-200 shadow-sm hover:shadow-md;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700 no-underline shadow-sm transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700;
   }
 
-  .card {
-    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100;
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
   }
 
-  .card-hover {
-    @apply hover:-translate-y-1 hover:shadow-2xl;
+  /* Segmented toggle */
+  .seg {
+    @apply inline-flex rounded-lg bg-slate-100 p-1;
+  }
+  .seg-btn {
+    @apply rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900;
+  }
+  .seg-btn[aria-pressed='true'] {
+    @apply bg-white text-slate-900 shadow-sm;
+  }
+
+  .demo-status:empty {
+    display: none;
+  }
+  .demo-label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+  .demo-status {
+    @apply rounded-lg bg-white/80 px-4 py-3 text-sm leading-relaxed text-slate-700 ring-1 ring-slate-200;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  /* Sidebar */
+  .side-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+  }
+  .side-link.is-active {
+    @apply bg-primary-50 font-semibold text-primary-800;
+  }
+  .side-num {
+    @apply flex h-6 min-w-[1.5rem] items-center justify-center rounded-md bg-slate-100 px-1 text-xs font-semibold text-slate-500;
+  }
+  .side-link.is-active .side-num {
+    @apply bg-primary-600 text-white;
+  }
+  .side-link .done-check {
+    @apply hidden;
+  }
+  .side-link.is-done .done-check {
+    @apply block;
+  }
+
+  .toc-link {
+    @apply -ml-px block border-l-2 border-transparent py-1 pl-3 pr-2 text-[0.8125rem] leading-snug text-slate-500 transition-colors hover:border-slate-400 hover:text-slate-900;
+  }
+  .toc-link.is-active {
+    @apply border-primary-500 font-medium text-primary-700;
+  }
+  #embed-toc .toc-link {
+    @apply rounded-r-md py-1.5;
+  }
+
+  /* Previous / next */
+  .pager-link {
+    @apply flex flex-col rounded-xl border border-slate-200 bg-white p-4 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md;
+  }
+  :is(.embed-nonav) .chapter-pager {
+    display: none;
+  }
+
+  /* Home page chapter cards */
+  .chapter-card {
+    @apply relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md;
+  }
+  .chapter-card .done-badge {
+    @apply hidden;
+  }
+  .chapter-card.is-done .done-badge {
+    @apply inline-flex;
+  }
+
+  .tag {
+    @apply inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600;
+  }
+
+  /* Copy button injected on code blocks */
+  .copy-code-btn {
+    @apply absolute right-2 top-2 rounded-md bg-slate-700/80 px-2 py-1 font-sans text-xs text-slate-200 opacity-70 transition hover:bg-slate-600 hover:opacity-100;
+  }
+
+  /* ---------------- Chapter content building blocks ---------------- */
+
+  /* Lead paragraph at the top of every chapter */
+  .chapter-lead {
+    @apply mb-10 border-l-4 border-primary-400 pl-5 text-lg leading-relaxed text-slate-600;
+  }
+  .chapter-lead p {
+    @apply m-0 text-inherit;
+  }
+
+  /* Section cards */
+  .card,
+  .content-section,
+  .section-card {
+    @apply mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8;
+  }
+
+  /* Interactive demo panels */
+  .interactive-demo,
+  .ml-playground {
+    @apply relative my-6 rounded-xl border border-primary-200 bg-primary-50/40 p-5 pt-7;
+  }
+  .interactive-demo::before,
+  .ml-playground::before {
+    content: 'Try it';
+    @apply absolute -top-3 left-4 rounded-full bg-primary-600 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white;
+  }
+  .demo-card {
+    @apply border-primary-200 ring-4 ring-primary-50;
+  }
+
+  /* Callouts */
+  .alert-info,
+  .alert-warning,
+  .highlight {
+    @apply my-5 rounded-xl border px-5 py-4 text-[0.95rem];
+  }
+  .alert-info {
+    @apply border-sky-200 bg-sky-50 text-sky-950;
+  }
+  .alert-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-950;
+  }
+  .highlight {
+    @apply border-violet-200 bg-violet-50 text-violet-950;
+  }
+  .alert-info > :first-child,
+  .alert-warning > :first-child,
+  .highlight > :first-child {
+    @apply mt-0;
+  }
+  .alert-info > :last-child,
+  .alert-warning > :last-child,
+  .highlight > :last-child {
+    @apply mb-0;
+  }
+
+  .code-block {
+    @apply overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-sm text-slate-100;
+  }
+
+  /* End-of-chapter recap */
+  .chapter-recap {
+    @apply mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-primary-50 to-secondary-50 p-6 sm:p-8;
   }
 
   .gradient-text {
     @apply bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent;
   }
 
-  .chapter-card {
-    @apply card card-hover cursor-pointer;
-  }
-
-  .interactive-demo {
-    @apply bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 my-4;
-  }
-
-  .code-block {
-    @apply bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto font-mono text-sm;
-  }
-
-  .alert-info {
-    @apply bg-blue-50 border-l-4 border-blue-400 p-4 my-4;
-  }
-
-  .alert-warning {
-    @apply bg-yellow-50 border-l-4 border-yellow-400 p-4 my-4;
-  }
-
-  .highlight {
-    @apply bg-yellow-50 border-l-4 border-yellow-400 p-4 my-4;
+  .parameter-slider {
+    @apply h-2 w-full cursor-pointer;
   }
 }
 
-/* Syntax highlighting for code blocks */
+/* ------------------------------------------------------------------ */
+/* Prose tweaks for the hand-written HTML chapters                     */
+/* ------------------------------------------------------------------ */
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre *, .not-prose *)) {
+  @apply rounded-md bg-slate-100 px-1.5 py-0.5 text-[0.875em] font-medium text-slate-800;
+}
+.prose :where(.code-block code, .bg-gray-100 > code, .bg-gray-50 > code) {
+  @apply bg-transparent p-0;
+}
+.prose :where(a):not(:where(.btn-primary, .btn-secondary, .pager-link, .chapter-card, .not-prose *)) {
+  @apply font-medium text-primary-700 decoration-primary-300 underline-offset-2 hover:decoration-primary-600;
+}
+.prose :where(img) {
+  @apply rounded-xl;
+}
+.prose :where(table) {
+  @apply text-sm;
+}
+
+/* Normalise section headings regardless of the utility classes on them */
+.prose .card > h3:first-child,
+.prose .content-section > h3:first-child,
+.prose .section-card > h3:first-child {
+  @apply mb-4 mt-0 flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+}
+.prose .card > h3:first-child + p,
+.prose .content-section > h3:first-child + p {
+  @apply mt-0;
+}
+.prose .chapter-recap h3 {
+  @apply mt-0 text-xl font-bold text-slate-900;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.prose .chapter-recap p {
+  @apply mb-0 max-w-none text-slate-700;
+}
+
+/* Plotly / canvas demos should never overflow on small screens */
+.prose .js-plotly-plot,
+.prose canvas,
+.prose svg {
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Syntax highlighting                                                 */
+/* ------------------------------------------------------------------ */
 .hljs {
-  @apply bg-gray-900 text-gray-100;
-}
-
-.hljs-keyword {
-  @apply text-purple-400;
-}
-
-.hljs-string {
-  @apply text-green-400;
-}
-
-.hljs-comment {
-  @apply text-gray-500;
-}
-
-.hljs-number {
-  @apply text-blue-400;
-}
-
-.hljs-function {
-  @apply text-yellow-400;
-}
-
-/* Interactive elements */
-.ml-playground {
-  @apply bg-white border-2 border-dashed border-gray-300 rounded-lg p-6 my-6;
-}
-
-.parameter-slider {
-  @apply w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer;
-}
-
-.parameter-slider::-webkit-slider-thumb {
-  @apply appearance-none w-5 h-5 bg-primary-600 rounded-full cursor-pointer;
-}
-
-/* Learning path indicators */
-.learning-path::before {
-  content: '';
-    left: 50%;
-    z-index: -1;
-  @apply absolute top-0 w-0.5 h-full bg-gradient-to-b from-primary-200 via-primary-400 to-primary-600;
-}
-
-.chapter-indicator {
-  @apply w-12 h-12 bg-primary-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg z-10 relative;
+  @apply bg-slate-900 text-slate-100;
 }

@@ -1,6 +1,8 @@
+const plugin = require('tailwindcss/plugin');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{html,js,njk,md}"],
+  content: ["./src/**/*.{html,js,njk,md,json}", "!./src/assets/css/**"],
   theme: {
     extend: {
       colors: {
@@ -67,6 +69,10 @@ module.exports = {
   },
   plugins: [
     require('@tailwindcss/typography'),
+    // `embed:` applies when the page runs inside an iframe (e.g. Canvas) or with ?embed=1
+    plugin(function ({ addVariant }) {
+      addVariant('embed', ':is(.embed) &');
+    }),
   ],
 }
 

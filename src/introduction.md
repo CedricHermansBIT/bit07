@@ -3,8 +3,7 @@ layout: base.njk
 title: "Chapter 1: An Introduction to Machine Learning"
 ---
 
-<div class="content-section">
-    <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b pb-2">Chapter 1: An Introduction to Machine Learning</h2>
+<div class="chapter-lead">
     <p class="mb-4">The advent of high-throughput technologies in biology has ushered in an era of unprecedented data generation. Fields like genomics, proteomics, and high-content imaging produce vast and complex datasets that hold the keys to understanding biological systems, diagnosing diseases, and developing novel therapeutics. However, the sheer scale and dimensionality of this data make it impossible to analyze using traditional methods alone.</p>
     <p>Machine Learning (ML) has emerged as an indispensable tool in the modern biologist's toolkit. It provides a powerful framework for building models that can learn from data, identify subtle patterns, make predictions, and ultimately, turn massive datasets into actionable biological insights.</p>
 </div>
@@ -21,7 +20,7 @@ title: "Chapter 1: An Introduction to Machine Learning"
 </div>
 
 <!-- Navigation to Paradigms -->
-<div class="bg-white rounded-2xl shadow p-6 my-8 border border-gray-100">
+<div class="card">
     <h3 class="text-xl font-bold text-gray-800 mb-4">🧭 Explore ML Paradigms</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
         <a href="#supervised" class="btn-secondary text-center">Supervised Learning</a>
@@ -37,7 +36,7 @@ title: "Chapter 1: An Introduction to Machine Learning"
     <p class="mb-6">Machine learning algorithms are typically categorized into three main paradigms, distinguished by the type of data they use and the learning strategy they employ.</p>
 
     <!-- Paradigms Cards Container -->
-    <div class="grid grid-cols-3 md:grid-cols-3 gap-6 mb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <!-- Supervised Learning Card -->
         <div id="supervised" class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-md p-6 border border-blue-200 scroll-mt-20">
             <div class="flex items-center mb-3">
@@ -176,6 +175,29 @@ title: "Chapter 1: An Introduction to Machine Learning"
     </div>
 </div>
 
+<!-- Interactive: supervised vs unsupervised -->
+<div class="card demo-card">
+    <h3>Interactive: Same Data, Two Questions</h3>
+    <p>Below are tissue samples measured on two genes. Switch between the two paradigms to see how the <em>question</em> changes depending on whether the labels are known.</p>
+    <div id="paradigm-demo" class="interactive-demo not-prose">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+            <div class="seg" role="group" aria-label="Learning paradigm">
+                <button type="button" class="seg-btn" data-mode="supervised" aria-pressed="true">Supervised (labels known)</button>
+                <button type="button" class="seg-btn" data-mode="unsupervised" aria-pressed="false">Unsupervised (no labels)</button>
+            </div>
+            <button type="button" class="btn-primary btn-sm hidden" data-run>▶ Find groups</button>
+        </div>
+        <div class="grid items-start gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <svg viewBox="0 0 420 300" class="w-full cursor-crosshair select-none rounded-lg bg-white" role="img" aria-label="Scatter plot of samples by gene A and gene B expression"></svg>
+            <div class="space-y-3">
+                <div class="flex flex-wrap gap-4 text-sm text-slate-600" data-legend></div>
+                <p class="demo-status" data-status></p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ '/assets/js/demos/paradigms.js' | url }}"></script>
+
 <div class="content-section">
     <h3 class="text-2xl font-semibold text-gray-800 mb-4">The Machine Learning Project Lifecycle</h3>
     <p>A successful machine learning project follows a structured, iterative process:</p>
@@ -189,10 +211,7 @@ title: "Chapter 1: An Introduction to Machine Learning"
     </ol>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto"> With a solid understanding of the core concepts, you are ready to dive into your first algorithm. Proceed to Chapter 2 to learn about <strong>Linear Regression</strong> and start modeling biological relationships.</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/introduction/' | url }}" class="btn-primary">Next: Introduction →</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p> With a solid understanding of the core concepts, you are ready to dive into your first algorithm. Proceed to Chapter 2 to learn about <strong>Linear Regression</strong> and start modeling biological relationships.</p>
 </div>

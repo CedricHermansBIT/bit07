@@ -1,248 +1,207 @@
+{%- set chapter = page.fileSlug | chapter -%}
+{%- set prev = page.fileSlug | prevChapter -%}
+{%- set next = page.fileSlug | nextChapter -%}
+{%- if chapter %}{% set part = chapter.part | part %}{% endif -%}
+{%- set pageTitle = (("Ch. " + chapter.num + " · " + chapter.short) if chapter else title) -%}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} | BIT07 Machine Learning Course</title>
+    <title>{{ pageTitle }}{% if pageTitle != course.title %} | {{ course.title }}{% endif %}</title>
+    <meta name="description" content="{{ chapter.description if chapter else course.subtitle }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230284c7'/><text x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'>07</text></svg>">
+    <script>
+        // Embed mode: hide site chrome when shown inside an iframe (e.g. a Canvas page).
+        // Force with ?embed=1 (or the legacy ?lp=1), disable with ?embed=0. ?nav=0 also hides previous/next.
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var forced = q.get('embed') || (q.get('lp') === '1' ? '1' : null);
+            var framed;
+            try { framed = window.self !== window.top; } catch (e) { framed = true; }
+            if (forced === '1' || (forced !== '0' && framed)) {
+                document.documentElement.classList.add('embed');
+                if (q.get('nav') === '0') document.documentElement.classList.add('embed-nonav');
+            }
+        })();
+        window.__PATH_PREFIX__ = "{{ '/' | url }}";
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/bundle.css' | url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-    <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    {%- if plotly %}
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+    {%- endif %}
 </head>
-<body class="min-h-screen">
-    <header class="bg-gradient-to-r from-primary-600 via-primary-700 to-secondary-600 text-white shadow-xl sticky top-0 z-50">
-        <nav id="navbar" class="container mx-auto px-4 py-4">
-            <div class="flex flex-wrap items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h1><a href="{{ '/' | url }}" class="text-2xl font-bold hover:text-blue-100 transition-colors">BIT07 Machine Learning</a></h1>
-                </div>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased embed:min-h-0 embed:bg-white">
+    <div id="reading-progress" class="fixed left-0 top-0 z-[70] h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500" style="width:0" aria-hidden="true"></div>
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
 
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-
-                <!-- Navigation menu -->
-                <div id="nav-menu" class="hidden md:flex flex-wrap items-center space-x-1">
-                    <a href="{{ '/' | url }}" class="nav-link">Home</a>
-
-                    <!-- Dropdown for Foundations -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Foundations
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="{{ '/introduction/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Introduction</a>
-                                <a href="{{ '/linear-regression/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Linear Regression</a>
-                                <a href="{{ '/logistic-regression/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Logistic Regression</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dropdown for Core Methods -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Core Methods
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="{{ '/hyperparameter-tuning/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Hyperparameter Tuning</a>
-                                <a href="{{ '/imbalanced-data/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Imbalanced Data</a>
-                                <a href="{{ '/naive-bayes/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Naïve Bayes</a>
-                                <a href="{{ '/decision-trees/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Decision Trees</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dropdown for Advanced Topics -->
-                    <div class="relative group">
-                        <button class="nav-link flex items-center">
-                            Advanced
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="{{ '/ensemble-learning/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Ensemble Learning</a>
-                                <a href="{{ '/clustering/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Clustering</a>
-                                <a href="{{ '/dimensionality-reduction/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Dimensionality Reduction</a>
-                                <a href="{{ '/ml-workflows/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">ML Workflows</a>
-                                <a href="{{ '/neural-networks/' | url }}" class="block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600">Neural Networks</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Top bar (hidden in embed mode) -->
+    <header id="navbar" class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur embed:hidden">
+        <div class="flex h-14 items-center gap-3 px-4 lg:px-6">
+            <button id="nav-open" type="button" class="icon-btn lg:hidden" aria-label="Open chapter menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <a href="{{ '/' | url }}" class="flex items-center gap-2.5 font-semibold text-slate-900">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary-600 to-secondary-600 text-xs font-bold text-white">07</span>
+                <span>{{ course.title }}</span>
+            </a>
+            {% if chapter %}
+            <div class="ml-auto hidden items-center gap-2 text-sm text-slate-500 sm:flex">
+                <span class="h-2 w-2 rounded-full {{ part.dot }}"></span>
+                <span>{{ part.name }} · Chapter {{ chapter.num }}</span>
             </div>
-
-            <!-- Mobile menu (hidden by default) -->
-            <div id="mobile-nav" class="md:hidden mt-4 hidden">
-                <div class="flex flex-col space-y-2">
-                    <a href="{{ '/' | url }}" class="nav-link-mobile">Home</a>
-                    <a href="{{ '/introduction/' | url }}" class="nav-link-mobile">Introduction</a>
-                    <a href="{{ '/linear-regression/' | url }}" class="nav-link-mobile">Linear Regression</a>
-                    <a href="{{ '/logistic-regression/' | url }}" class="nav-link-mobile">Logistic Regression</a>
-                    <a href="{{ '/hyperparameter-tuning/' | url }}" class="nav-link-mobile">Hyperparameters</a>
-                    <a href="{{ '/imbalanced-data/' | url }}" class="nav-link-mobile">Imbalanced Data</a>
-                    <a href="{{ '/naive-bayes/' | url }}" class="nav-link-mobile">Naïve Bayes</a>
-                    <a href="{{ '/decision-trees/' | url }}" class="nav-link-mobile">Decision Trees</a>
-                    <a href="{{ '/ensemble-learning/' | url }}" class="nav-link-mobile">Ensemble Learning</a>
-                    <a href="{{ '/unsupervised-learning/' | url }}" class="nav-link-mobile">Unsupervised Learning</a>
-                    <a href="{{ '/ml-workflows/' | url }}" class="nav-link-mobile">ML Workflows</a>
-                    <a href="{{ '/neural-networks/' | url }}" class="nav-link-mobile">Neural Networks</a>
-                </div>
-            </div>
-        </nav>
+            {% endif %}
+        </div>
     </header>
 
-    <main class="flex-1">
-        <div class="container mx-auto px-4 py-8 max-w-6xl">
-            {% if title != "BIT07 Machine Learning Course" %}
-            <div class="mb-8 animate-fade-in">
-                <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-4">{{ title }}</h1>
-                <div class="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full"></div>
+    <div class="lg:flex">
+        <!-- Sidebar: chapter list + on-this-page (drawer on small screens, hidden in embed mode) -->
+        <div id="nav-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/40 lg:hidden"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-14 lg:z-0 lg:h-[calc(100vh-3.5rem)] lg:w-72 lg:shrink-0 lg:translate-x-0 embed:hidden" aria-label="Chapters">
+            <div class="flex h-14 items-center justify-between border-b border-slate-200 px-4 lg:hidden">
+                <span class="font-semibold">Chapters</span>
+                <button id="nav-close" type="button" class="icon-btn" aria-label="Close chapter menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="px-3 py-5 text-sm">
+                <a href="{{ '/' | url }}" class="side-link {% if page.url == '/' %}is-active{% endif %}">
+                    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                    <span>Course overview</span>
+                </a>
+                {% for p in course.parts %}
+                <p class="mb-1 mt-5 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span class="h-1.5 w-1.5 rounded-full {{ p.dot }}"></span>{{ p.name }}
+                </p>
+                <ol>
+                    {% for c in p.id | chaptersInPart %}
+                    <li>
+                        <a href="{{ ('/' + c.slug + '/') | url }}" class="side-link {% if chapter and c.slug == chapter.slug %}is-active{% endif %}" data-chapter="{{ c.slug }}" {% if chapter and c.slug == chapter.slug %}aria-current="page"{% endif %}>
+                            <span class="side-num">{{ c.num }}</span>
+                            <span class="flex-1">{{ c.short }}</span>
+                            <svg class="done-check h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-label="Completed"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </a>
+                        {% if chapter and c.slug == chapter.slug %}
+                        <ol class="toc mb-2 ml-6 mt-1 border-l border-slate-200" data-toc></ol>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% endfor %}
+            </nav>
+        </aside>
+
+        <main id="content" class="min-w-0 flex-1">
+            {% if chapter %}
+            <!-- Compact bar shown only in embed mode -->
+            <div class="sticky top-0 z-30 hidden h-11 items-center gap-2 border-b border-slate-200 bg-white/95 px-4 text-sm backdrop-blur embed:flex">
+                <span class="truncate font-semibold text-slate-800">Ch. {{ chapter.num }} · {{ chapter.short }}</span>
+                <div class="relative ml-auto">
+                    <button id="embed-toc-btn" type="button" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100" aria-expanded="false" aria-controls="embed-toc">
+                        Contents
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="embed-toc" class="absolute right-0 mt-1 hidden max-h-[60vh] w-72 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+                        <ol class="toc" data-toc></ol>
+                    </div>
+                </div>
+                <a href="{{ page.url | url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100" title="Open this chapter in a new tab">
+                    <span class="hidden sm:inline">New tab</span>
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+                </a>
             </div>
             {% endif %}
 
-            <div class="prose prose-lg max-w-none animate-slide-up">
-                {{ content | safe }}
-            </div>
-        </div>
-    </main>
+            <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10 embed:px-4 embed:py-5 embed:sm:px-6">
+                {% if chapter %}
+                <header class="mb-8 embed:mb-5">
+                    <p class="mb-3 flex flex-wrap items-center gap-2 text-sm">
+                        <span class="rounded-full px-2.5 py-0.5 font-medium {{ part.badge }}">{{ part.name }}</span>
+                        <span class="text-slate-500">Chapter {{ chapter.num }}</span>
+                        <span class="text-slate-300" aria-hidden="true">•</span>
+                        <span class="text-slate-500">~{{ content | readingTime }} min read</span>
+                    </p>
+                    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ chapter.title }}</h1>
+                    {% if chapter.subtitle %}<p class="mt-2 text-lg text-slate-500">{{ chapter.subtitle }}</p>{% endif %}
+                </header>
+                {% elif not hideTitle %}
+                <h1 class="mb-8 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ title }}</h1>
+                {% endif %}
+
+                <div class="prose prose-slate max-w-none" id="article-body">
+                    {{ content | safe }}
+                </div>
+
+                {% if chapter %}
+                <nav class="chapter-pager mt-12 grid gap-4 sm:grid-cols-2" aria-label="Chapter navigation" id="chapter-end">
+                    {% if prev %}
+                    <a href="{{ ('/' + prev.slug + '/') | url }}" class="pager-link">
+                        <span class="text-xs font-medium uppercase tracking-wide text-slate-400">← Previous · Chapter {{ prev.num }}</span>
+                        <span class="mt-1 font-semibold text-slate-800">{{ prev.short }}</span>
+                    </a>
+                    {% else %}
+                    <a href="{{ '/' | url }}" class="pager-link">
+                        <span class="text-xs font-medium uppercase tracking-wide text-slate-400">← Back to</span>
+                        <span class="mt-1 font-semibold text-slate-800">Course overview</span>
+                    </a>
+                    {% endif %}
+                    {% if next %}
+                    <a href="{{ ('/' + next.slug + '/') | url }}" class="pager-link sm:text-right">
+                        <span class="text-xs font-medium uppercase tracking-wide text-slate-400">Next · Chapter {{ next.num }} →</span>
+                        <span class="mt-1 font-semibold text-slate-800">{{ next.short }}</span>
+                    </a>
+                    {% else %}
+                    <a href="{{ '/' | url }}" class="pager-link sm:text-right">
+                        <span class="text-xs font-medium uppercase tracking-wide text-slate-400">Course complete 🎉</span>
+                        <span class="mt-1 font-semibold text-slate-800">Back to the overview →</span>
+                    </a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+            </article>
+
+            <footer id="footer" class="border-t border-slate-200 embed:hidden">
+                <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+                    <p>&copy; 2025 {{ course.title }} · {{ course.author }}</p>
+                    <p class="flex gap-4">
+                        <a href="{{ '/embed/' | url }}" class="hover:text-primary-600">Embed in Canvas</a>
+                        <a href="{{ course.repo }}" class="hover:text-primary-600" target="_blank" rel="noopener">GitHub</a>
+                    </p>
+                </div>
+            </footer>
+        </main>
+    </div>
 
     <!-- Floating Code Examples Toggle Button -->
-    <button id="code-examples-toggle" aria-label="Open code examples"
-            class="fixed bottom-6 right-6 z-50 rounded-full shadow-lg bg-primary-600 hover:bg-primary-700 text-white px-4 py-3 flex items-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
-        </svg>
-        <span class="hidden md:inline">Code Examples</span>
+    <button id="code-examples-toggle" type="button" aria-label="Open code examples" aria-controls="code-examples-panel"
+            class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-primary-700">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        <span class="hidden md:inline">Python examples</span>
     </button>
 
     <!-- Off-canvas Code Examples Panel -->
-    <div id="code-examples-panel" class="fixed inset-0 z-50 hidden">
-        <!-- Backdrop -->
-        <div id="code-examples-backdrop" class="absolute inset-0 bg-black/40"></div>
-        <!-- Panel -->
-        <aside class="absolute right-0 top-0 h-full w-full md:w-[36rem] bg-white shadow-2xl border-l border-gray-200 flex flex-col">
-            <div class="p-4 border-b flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gray-800">Chapter Code Examples</h2>
-                <button id="code-examples-close" class="p-2 rounded hover:bg-gray-100" aria-label="Close">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+    <div id="code-examples-panel" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-labelledby="code-examples-title">
+        <div id="code-examples-backdrop" class="absolute inset-0 bg-slate-900/40"></div>
+        <aside class="absolute right-0 top-0 flex h-full w-full flex-col border-l border-slate-200 bg-white shadow-2xl md:w-[38rem]">
+            <div class="flex items-center justify-between border-b border-slate-200 p-4">
+                <h2 id="code-examples-title" class="text-lg font-semibold text-slate-800">Python examples{% if chapter %} · {{ chapter.short }}{% endif %}</h2>
+                <button id="code-examples-close" type="button" class="icon-btn" aria-label="Close">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div id="code-examples-content" class="flex-1 overflow-y-auto p-4 space-y-6">
+            <div id="code-examples-content" class="flex-1 space-y-6 overflow-y-auto p-4">
                 <!-- Injected dynamically by interactive.js -->
             </div>
         </aside>
     </div>
 
-    <footer id="footer" class="bg-gray-900 text-gray-300">
-        <div class="container mx-auto px-4 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-xl font-bold text-white mb-4">BIT07 Machine Learning</h3>
-                    <p class="text-gray-400">Comprehensive machine learning course for bioinformatics applications by Cedric Hermans.</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
-                    <ul class="space-y-2">
-                        <li><a href="{{ '/introduction/' | url }}" class="text-gray-400 hover:text-primary-400 transition-colors">Getting Started</a></li>
-                        <li><a href="{{ '/linear-regression/' | url }}" class="text-gray-400 hover:text-primary-400 transition-colors">Linear Models</a></li>
-                        <li><a href="{{ '/neural-networks/' | url }}" class="text-gray-400 hover:text-primary-400 transition-colors">Deep Learning</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-white mb-4">Resources</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Course Materials</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Interactive Examples</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">GitHub Repository</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
-                <p>&copy; 2025 BIT07 Machine Learning Course by Cedric Hermans. Educational content for machine learning in bioinformatics.</p>
-            </div>
-        </div>
-    </footer>
-
-    <style>
-        .nav-link {
-            @apply px-3 py-2 rounded-lg text-sm font-medium hover:bg-white hover:bg-opacity-10 transition-colors whitespace-nowrap;
-        }
-
-        .nav-link-mobile {
-            @apply block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white hover:bg-opacity-10 transition-colors;
-        }
-    </style>
-
-    <script>
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const mobileNav = document.getElementById('mobile-nav');
-            mobileNav.classList.toggle('hidden');
-        });
-
-        // Toggle code examples panel
-        document.getElementById('code-examples-toggle').addEventListener('click', function() {
-            const panel = document.getElementById('code-examples-panel');
-            panel.classList.toggle('hidden');
-        });
-
-        // Close code examples panel
-        document.getElementById('code-examples-close').addEventListener('click', function() {
-            const panel = document.getElementById('code-examples-panel');
-            panel.classList.add('hidden');
-        });
-
-        // Initialize syntax highlighting
-        hljs.highlightAll();
-
-        // Add copy button to code blocks (static content)
-        document.querySelectorAll('pre code').forEach((codeBlock) => {
-            const button = document.createElement('button');
-            button.className = 'absolute top-2 right-2 px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs rounded transition-colors';
-            button.textContent = 'Copy';
-
-            button.addEventListener('click', () => {
-                navigator.clipboard.writeText(codeBlock.textContent);
-                button.textContent = 'Copied!';
-                setTimeout(() => button.textContent = 'Copy', 2000);
-            });
-
-            codeBlock.parentNode.style.position = 'relative';
-            codeBlock.parentNode.appendChild(button);
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-    <!-- Shared interactive demos bundle -->
+    <script src="{{ '/assets/js/site.js' | url }}"></script>
     <script src="{{ '/assets/js/interactive.js' | url }}"></script>
 </body>
 </html>

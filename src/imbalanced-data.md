@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 5: Working with Imbalanced Data"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-red-50 to-yellow-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 5: Working with Imbalanced Data</h2>
-    <p class="text-gray-700 leading-relaxed">In many real-world classification problems, the distribution of classes is not equal. Imbalanced data is the norm, not the exception, in bioinformatics, where disease states or pathogenic variants are often rare. This presents a significant challenge for training effective machine learning models.</p>
+<div class="chapter-lead">
+    <p>In many real-world classification problems, the distribution of classes is not equal. Imbalanced data is the norm, not the exception, in bioinformatics, where disease states or pathogenic variants are often rare. This presents a significant challenge for training effective machine learning models.</p>
 </div>
 
 <!-- 1. The Core Problem: The Accuracy Paradox -->
@@ -86,16 +85,11 @@ model = SVC(class_weight={0: 1, 1: 10})</code></pre>
     </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Now we can deal with imbalanced data, let's take a look at some more models!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/naive-bayes/' | url }}" class="btn-primary">Next: Naive Bayes →</a>
-        <a href="{{ '/hyperparameter-tuning/' | url }}" class="btn-secondary">← Previous: Hyperparameter Tuning</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Now we can deal with imbalanced data, let's take a look at some more models!</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // --- 1. ACCURACY PARADOX DEMO ---
@@ -256,9 +250,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    // run code once
-    applyResampling('original');
-})
-</script>

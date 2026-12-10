@@ -3,10 +3,8 @@ layout: base.njk
 title: "Chapter 6: Naïve Bayes Classifiers"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 6: Naïve Bayes Classifiers</h2>
-    <p class="text-gray-700 leading-relaxed">The classifiers we've seen so far, like Logistic Regression, learn to find a decision boundary that separates classes. In this chapter, we introduce a different family of models: <strong>generative classifiers</strong>, exemplified by the Naïve Bayes algorithm.</p>
+<div class="chapter-lead">
+    <p>The classifiers we've seen so far, like Logistic Regression, learn to find a decision boundary that separates classes. In this chapter, we introduce a different family of models: <strong>generative classifiers</strong>, exemplified by the Naïve Bayes algorithm.</p>
 </div>
 
 <!-- 1. Generative vs. Discriminative -->
@@ -15,12 +13,12 @@ title: "Chapter 6: Naïve Bayes Classifiers"
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
             <h4 class="font-semibold text-blue-800">Discriminative Models (e.g., Logistic Regression)</h4>
-            <p class="text-sm text-blue-700">These models learn the conditional probability `P(y | X)`. Their primary focus is to find the <strong>decision boundary</strong> between classes.</p>
+            <p class="text-sm text-blue-700">These models learn the conditional probability <code>P(y | X)</code>. Their primary focus is to find the <strong>decision boundary</strong> between classes.</p>
             <p class="text-sm mt-2"><strong>Analogy:</strong> A customs officer who only learns the rules to distinguish "allowed" from "forbidden" items, without knowing what makes an item belong to either category.</p>
         </div>
         <div class="bg-green-50 p-4 rounded-lg border border-green-200">
             <h4 class="font-semibold text-green-800">Generative Models (e.g., Naïve Bayes)</h4>
-            <p class="text-sm text-green-700">These models learn the joint probability distribution `P(X, y)`. They learn what the data for <strong>each class looks like</strong>.</p>
+            <p class="text-sm text-green-700">These models learn the joint probability distribution <code>P(X, y)</code>. They learn what the data for <strong>each class looks like</strong>.</p>
             <p class="text-sm mt-2"><strong>Analogy:</strong> A biologist who studies lions and tigers so thoroughly that they can not only distinguish between them but could also, in theory, generate a new, plausible example of a lion or a tiger.</p>
         </div>
     </div>
@@ -31,16 +29,16 @@ title: "Chapter 6: Naïve Bayes Classifiers"
     <h3 class="text-2xl font-bold text-gray-800 mb-4">The Engine: Bayes' Theorem</h3>
     <p class="text-gray-700 mb-4">Generative classifiers use Bayes' Theorem to update our beliefs in light of new evidence.</p>
     <div class="code-block text-center text-lg mb-4">P(Hypothesis | Evidence) = [ P(Evidence | Hypothesis) * P(Hypothesis) ] / P(Evidence)</div>
-    <p class="text-gray-700 mb-4>
+    <p class="text-gray-700 mb-4">
         Every part of this equation has a specific meaning in the context of classification:
         <ul class="list-disc list-inside mt-2 space-y-1">
-            <li><strong>Posterior:</strong> `P(Hypothesis | Evidence)`
+            <li><strong>Posterior:</strong> <code>P(Hypothesis | Evidence)</code>
     - The updated probability of the hypothesis (class) given the evidence (features).</li>
-            <li><strong>Likelihood:</strong> `P(Evidence | Hypothesis)`
+            <li><strong>Likelihood:</strong> <code>P(Evidence | Hypothesis)</code>
     - The probability of observing the evidence if the hypothesis is true.</li>
-            <li><strong>Prior:</strong> `P(Hypothesis)`
+            <li><strong>Prior:</strong> <code>P(Hypothesis)</code>
     - The initial probability of the hypothesis before seeing the evidence.</li>
-            <li><strong>Evidence (or Marginal):</strong> `P(Evidence)`
+            <li><strong>Evidence (or Marginal):</strong> <code>P(Evidence)</code>
     - The total probability of observing the evidence under all hypotheses.</li>
         </ul>
     </p>    
@@ -84,7 +82,7 @@ title: "Chapter 6: Naïve Bayes Classifiers"
 <!-- 3. The Naive Assumption & The Zero-Frequency Problem -->
 <div class="card mb-8">
     <h3 class="text-2xl font-bold text-gray-800 mb-4">The "Naïve" Assumption and Its Consequences</h3>
-    <p class="text-gray-700 mb-4">Calculating `P(features | class)` directly is often impossible. Naïve Bayes simplifies this by making a strong (or "naïve") assumption: all features are conditionally independent given the class. This allows us to multiply the individual likelihoods:</p>
+    <p class="text-gray-700 mb-4">Calculating <code>P(features | class)</code> directly is often impossible. Naïve Bayes simplifies this by making a strong (or "naïve") assumption: all features are conditionally independent given the class. This allows us to multiply the individual likelihoods:</p>
     <div class="code-block text-center">P(X | y) = P(x₁|y) * P(x₂|y) * ... * P(xₙ|y)</div>
     <div class="highlight mt-4">This assumption is almost always false in bioinformatics (e.g., expression levels of genes in the same pathway are not independent), but the model often performs surprisingly well anyway.</div>
 
@@ -157,7 +155,7 @@ log(P(X | y)) = log(P(x₁|y)) + log(P(x₂|y)) + ... + log(P(xₙ|y))</div>
             <p>For binary features (e.g., presence/absence of a mutation).</p>
         </div>
     </div>
-    <p class="text-gray-700 mb-4">Here is how you would implement a classifier for DNA dinucleotide frequencies. Notice the `alpha=1.0` parameter, which enables Laplacian smoothing by default.</p>
+    <p class="text-gray-700 mb-4">Here is how you would implement a classifier for DNA dinucleotide frequencies. Notice the <code>alpha=1.0</code> parameter, which enables Laplacian smoothing by default.</p>
     <div class="code-block">
 <pre><code class="language-python">from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
@@ -174,13 +172,9 @@ probabilities = model.predict_proba(X_test)</code></pre>
 </div>
 </div>
 
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">Time for the most commenly used machine learning algorithm, decision trees!</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/decision-trees/' | url }}" class="btn-primary">Next: Decision Trees →</a>
-        <a href="{{ '/imbalanced-data/' | url }}" class="btn-secondary">← Previous: Imbalanced data</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>Time for the most commenly used machine learning algorithm, decision trees!</p>
 </div>
 
 

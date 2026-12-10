@@ -1,12 +1,11 @@
 ---
 layout: base.njk
+plotly: true
 title: "Chapter 3: Logistic Regression - From Prediction to Classification"
 ---
 
-<!-- Header -->
-<div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-6 mb-8">
-    <h2 class="text-2xl font-bold text-gray-800 mb-2">Chapter 3: Logistic Regression</h2>
-    <p class="text-gray-700 leading-relaxed">While linear regression predicts continuous values, many questions in bioinformatics require a categorical "yes" or "no" answer. This is the task of <strong>classification</strong>. This chapter introduces Logistic Regression, a foundational algorithm that forms the bridge from regression to classification.</p>
+<div class="chapter-lead">
+    <p>While linear regression predicts continuous values, many questions in bioinformatics require a categorical "yes" or "no" answer. This is the task of <strong>classification</strong>. This chapter introduces Logistic Regression, a foundational algorithm that forms the bridge from regression to classification.</p>
 </div>
 
 <div class="content-section">
@@ -239,12 +238,12 @@ title: "Chapter 3: Logistic Regression - From Prediction to Classification"
     <p class="text-gray-700 mb-4">Like linear regression, logistic regression can be extended to handle non-linear data with polynomial features. However, this increases the risk of overfitting. We control this with <strong>regularization</strong>.</p>
 
     <div class="highlight mb-6">
-      <strong>Key Concept: The `C` Hyperparameter</strong>
-      <p>In scikit-learn, regularization strength is controlled by the `C` parameter. Crucially, `C` is the <strong>inverse</strong> of regularization strength. A small `C` value means a <em>stronger</em> penalty and a simpler model, while a large `C` means a <em>weaker</em> penalty and a more complex model.</p>
+      <strong>Key Concept: The <code>C</code> Hyperparameter</strong>
+      <p>In scikit-learn, regularization strength is controlled by the <code>C</code> parameter. Crucially, <code>C</code> is the <strong>inverse</strong> of regularization strength. A small <code>C</code> value means a <em>stronger</em> penalty and a simpler model, while a large <code>C</code> means a <em>weaker</em> penalty and a more complex model.</p>
     </div>
 
     <h4 class="text-xl font-bold text-gray-800 mb-4">Interactive Demo: The Effect of Regularization (C)</h4>
-    <p class="text-gray-700 mb-4">This dataset is not perfectly separable. Adjust `C` to see how it affects the complexity of the decision boundary.</p>
+    <p class="text-gray-700 mb-4">This dataset is not perfectly separable. Adjust <code>C</code> to see how it affects the complexity of the decision boundary.</p>
     <div class="interactive-demo grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div>
             <label class="block text-sm font-medium">Regularization Strength (C)</label>
@@ -284,16 +283,11 @@ title: "Chapter 3: Logistic Regression - From Prediction to Classification"
 </div>
 
 <!-- Navigation -->
-<div id="next-steps" class="bg-gradient-to-r from-primary-100 to-secondary-100 rounded-2xl p-8 text-center">
-    <h3 class="text-2xl font-bold gradient-text mb-4">Next Steps</h3>
-    <p class="text-gray-700 max-w-3xl mx-auto">You've mastered the fundamentals of classification. The next step is to learn how to systematically optimize your model's performance.</p>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
-        <a href="{{ '/hyperparameter-tuning/' | url }}" class="btn-primary">Next: Hyperparameter Tuning →</a>
-        <a href="{{ '/linear-regression/' | url }}" class="btn-secondary">← Previous: Linear Regression</a>
-    </div>
+<div id="next-steps" class="chapter-recap">
+    <h3>Next Steps</h3>
+    <p>You've mastered the fundamentals of classification. The next step is to learn how to systematically optimize your model's performance.</p>
 </div>
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <script>
 // --- UTILITY FUNCTIONS ---
 const sigmoid = z => 1 / (1 + Math.exp(-z));
